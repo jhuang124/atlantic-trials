@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurable Trials — The Atlantic</title>
+<link rel="stylesheet" href="colors_and_type.css">
+<style>
+  /* Atlantic Condensed Light — the trials hero face (not in base CSS) */
+  @font-face { font-family:'AtlanticCondensedLight'; src:url('fonts/AtlanticCondensed-Light.woff2') format('woff2'); font-weight:300; font-style:normal; font-display:swap; }
+  @font-face { font-family:'AtlanticCondensedLight'; src:url('fonts/AtlanticCondensed-LightItalic.woff2') format('woff2'); font-weight:300; font-style:italic; font-display:swap; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    min-height: 100vh;
+    background: #e9e7e2;
+  }
+
+  /* ── Stage ───────────────────────────────────────────────── */
+  .stage { overflow-y: auto; max-height: 100vh; padding: 40px 32px 80px; display: flex; justify-content: center; align-items: flex-start; }
+  .device {
+    width: 100%; max-width: 940px; background: var(--color-white);
+    border: 1px solid var(--color-warm-gray-2); border-radius: 6px;
+    overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    transition: max-width 220ms ease-out;
+  }
+  .device.is-mobile { max-width: 400px; }
+
+  /* ── Atlantic nav ────────────────────────────────────────── */
+  .a-nav {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    padding: 18px 32px; border-top: 4px solid #000;
+    border-bottom: 1px solid var(--color-warm-gray-2); background: var(--color-white);
+  }
+  .a-nav a { font-family: var(--font-sans); font-weight: 600; font-size: 14px; color: var(--color-headers-black); text-decoration: none; }
+  .a-nav .nav-r { text-align: right; }
+  .a-nav .wordmark { justify-self: center; font-family: var(--font-serif); font-style: italic; font-size: 24px; line-height: 1; color: var(--color-headers-black); }
+
+  /* ── Trial body ──────────────────────────────────────────── */
+  .trial { position: relative; padding: 64px 32px 56px; overflow: hidden; }
+  .is-mobile .trial { padding: 40px 22px 44px; }
+  .trial-main { position: relative; z-index: 1; margin: 0 auto; }
+  .trial-main.layout-radio { max-width: 442px; }
+  .trial-main.layout-cards { max-width: 760px; }
+  .is-mobile .trial-main { max-width: 100% !important; }
+
+  /* hero bleed images */
+  #heroLayer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .is-mobile #heroLayer { display: none; }
+  .hero-img { position: absolute; }
+  .hero-left { left: -78px; top: 120px; width: 244px; transform: rotate(-11deg); box-shadow: 2px 8px 22px rgba(0,0,0,0.20); border-radius: 1px; }
+  .hero-right { right: -64px; top: 132px; width: 340px; transform: rotate(9deg); }
+
+  .badge { display: inline-block; font-family: var(--font-mono); font-weight: 500; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-white); background: #000; padding: 6px 14px; border-radius: 999px; margin-bottom: 22px; }
+  .center { text-align: center; }
+
+  h1.headline {
+    font-family: 'AtlanticCondensedLight', var(--font-display); font-weight: 300;
+    font-size: 58px; line-height: 1.04; color: var(--color-headers-black);
+    margin: 0 0 18px; text-align: center;
+  }
+  h1.headline em { font-style: italic; }
+  .is-mobile h1.headline { font-size: 42px; }
+
+  .dek { font-family: var(--font-serif); font-weight: 400; font-size: 21px; line-height: 1.45; color: var(--color-atlantic-black); text-align: center; margin: 0 auto 34px; max-width: 30ch; }
+
+  /* ── Radio plan cards (Figma "Two Card PSP" radio style) ─── */
+  .fcards { display: flex; flex-direction: column; gap: 16px; margin: 0 0 22px; }
+  .fcard { border: 1px solid #000; border-radius: 2px; background: var(--color-white); padding: 22px 22px 24px; cursor: pointer; transition: box-shadow 150ms ease-out; }
+  .fcard[aria-checked="true"] { box-shadow: inset 0 0 0 1px #000; }
+  .fcard-top { display: grid; grid-template-columns: 20px 1fr auto; gap: 14px; align-items: center; }
+  .fradio { width: 20px; height: 20px; border-radius: 50%; border: 1px solid #000; position: relative; }
+  .fcard[aria-checked="true"] .fradio::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: #000; }
+  .fcard-name { font-family: var(--font-serif); font-size: 25px; line-height: 1.1; color: var(--color-headers-black); }
+  .fcard-price { font-family: var(--font-serif); font-size: 22px; color: var(--color-headers-black); white-space: nowrap; }
+  .fcard-desc { font-family: var(--font-serif); font-size: 19px; line-height: 1.4; color: var(--color-headers-black); margin: 14px 0 0; }
+  .fcard-desc em { font-style: italic; }
+
+  /* ── Two-column select cards (value-led / cards layout) ──── */
+  .selcards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 0 0 22px; }
+  .is-mobile .selcards { grid-template-columns: 1fr; }
+  .selcard { border: 1px solid #000; border-radius: 2px; padding: 26px 22px; display: flex; flex-direction: column; gap: 12px; background: var(--color-white); }
+  .selcard .pname { font-family: var(--font-serif); font-size: 26px; line-height: 1.1; color: var(--color-headers-black); }
+  .selcard .pprice { font-family: var(--font-serif); font-size: 22px; color: var(--color-headers-black); }
+  .selcard .pdesc { font-family: var(--font-serif); font-size: 18px; line-height: 1.4; color: var(--color-headers-black); flex: 1; }
+  .selcard .pdesc em { font-style: italic; }
+
+  /* ── Buttons ─────────────────────────────────────────────── */
+  .btn { display: flex; align-items: center; justify-content: center; width: 100%; height: 48px; padding: 0 24px; border-radius: 4px; border: 1px solid transparent; font-family: var(--font-mono); cursor: pointer; transition: var(--transition-color); }
+  .btn--cc { background: var(--color-red); color: #fff; font-weight: 700; font-size: 16px; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; }
+  .btn--cc:hover { background: var(--color-red-dark); }
+  .btn--black { background: #000; color: #fff; height: 44px; font-weight: 500; font-size: 15px; }
+  .btn--black:hover { background: var(--color-warm-gray-dark); }
+  .btn--ccout { background: var(--color-red-bg); color: var(--color-red); border-color: var(--color-red); font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: 0.02em; }
+  .btn--ccout:hover { background: var(--color-red-dark); border-color: var(--color-red-dark); color: #fff; }
+  .pay-stack { display: flex; flex-direction: column; gap: 10px; }
+  .paylogo { font-family: var(--font-sans); font-weight: 700; font-style: italic; font-size: 17px; }
+
+  .fineprint { font-family: var(--font-sans); font-size: 12px; line-height: 1.5; color: var(--color-warm-gray-mid); margin: 22px auto 0; max-width: 400px; text-align: center; }
+
+  /* ── What's included ─────────────────────────────────────── */
+  .section { background: var(--color-white); border-top: 1px solid var(--color-warm-gray-2); margin-top: 56px; padding: 56px 32px 8px; }
+  .is-mobile .section { padding: 44px 22px 8px; }
+  .section-h { font-family: var(--font-display); font-weight: 400; font-size: 40px; line-height: 1.1; letter-spacing: 0.01em; text-transform: uppercase; color: var(--color-headers-black); text-align: center; margin: 0 0 20px; }
+  .is-mobile .section-h { font-size: 30px; }
+  .section-sub { font-family: var(--font-serif); font-size: 21px; line-height: 1.4; color: var(--color-headers-black); text-align: center; margin: 0 auto 32px; max-width: 36ch; }
+  .divider-rule { width: 130px; height: 1px; background: #000; margin: 0 auto 32px; }
+
+  .inc-toggle { display: flex; max-width: 420px; margin: 0 auto 40px; background: var(--color-warm-gray-2); border: 1px solid #000; border-radius: 8px; padding: 4px; gap: 4px; }
+  .inc-tab { flex: 1; text-align: center; padding: 13px 8px; font-family: var(--font-mono); font-weight: 500; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; background: transparent; color: var(--color-headers-black); cursor: pointer; border: none; border-radius: 4px; }
+  .inc-tab[aria-selected="true"] { background: var(--color-warm-white); }
+
+  .inc-rows { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px; padding-bottom: 8px; }
+  .inc-row { display: grid; grid-template-columns: 1fr 288px; gap: 28px; align-items: center; }
+  .is-mobile .inc-row { grid-template-columns: 1fr; gap: 18px; }
+  .inc-row h4 { font-family: var(--font-serif); font-size: 30px; line-height: 1.15; color: var(--color-headers-black); margin: 0 0 8px; }
+  .inc-row h4 em { font-style: italic; }
+  .inc-row p { font-family: var(--font-serif); font-size: 19px; line-height: 1.5; color: var(--color-headers-black); margin: 0; }
+  .inc-row p em { font-style: italic; }
+  .inc-art { height: 192px; display: flex; align-items: center; justify-content: center; }
+  .inc-art img { max-height: 192px; max-width: 100%; object-fit: contain; }
+  .inc-covers { position: relative; height: 192px; width: 288px; }
+  .inc-covers img { position: absolute; top: 50%; transform: translateY(-50%); box-shadow: -4px 4px 6px rgba(0,0,0,0.25); height: 130px; }
+  .inc-covers img:nth-child(1) { left: 56px; height: 118px; z-index: 1; }
+  .inc-covers img:nth-child(2) { left: 92px; height: 138px; z-index: 2; }
+  .inc-covers img:nth-child(3) { left: 128px; height: 158px; z-index: 3; }
+
+  /* ── Skip the Trial banner ───────────────────────────────── */
+  .skip { background: var(--color-page-bg); padding: 84px 64px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+  .is-mobile .skip { padding: 56px 24px; }
+  .skip-rubric { font-family: var(--font-sans); font-weight: 600; font-size: 16px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-headers-black); margin: 0; }
+  .skip-quote { font-family: var(--font-serif); font-size: 32px; line-height: 1.25; color: var(--color-headers-black); margin: 0; max-width: 20ch; }
+  .is-mobile .skip-quote { font-size: 24px; }
+  .skip-btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 40px; background: var(--color-atlantic-black); color: #fff; font-family: var(--font-mono); font-weight: 500; font-size: 16px; border: none; border-radius: 4px; cursor: pointer; }
+  .skip-btn:hover { background: var(--color-warm-gray-dark); }
+
+  /* ── FAQ ─────────────────────────────────────────────────── */
+  .faqsec { background: var(--color-white); padding: 64px 32px; }
+  .is-mobile .faqsec { padding: 48px 22px; }
+  .faq { max-width: 640px; margin: 0 auto; }
+  .faq-row { border-bottom: 1px solid var(--color-card-outline); }
+  .faq-q { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; padding: 24px 2px; background: none; border: none; cursor: pointer; text-align: left; font-family: var(--font-serif); font-size: 22px; line-height: 1.4; color: #000; }
+  .faq-q .chev { transition: transform 150ms ease-out; color: var(--color-warm-gray-mid); flex: none; }
+  .faq-row.open .chev { transform: rotate(180deg); }
+  .faq-a { font-family: var(--font-sans); font-size: 15px; line-height: 1.55; color: var(--color-warm-gray-mid); padding: 0 2px 22px; display: none; }
+  .faq-row.open .faq-a { display: block; }
+
+  /* ── Footer ──────────────────────────────────────────────── */
+  .a-foot { border-top: 1px solid var(--color-warm-gray-2); background: var(--color-warm-white); padding: 48px 48px; display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap; }
+  .a-foot .links { display: flex; flex-direction: column; gap: 18px; }
+  .a-foot .links .row1 { display: flex; gap: 28px; flex-wrap: wrap; }
+  .a-foot .links .row1 a { font-family: var(--font-sans); font-size: 14px; color: var(--color-headers-black); text-decoration: none; }
+  .a-foot .privacy { font-family: var(--font-sans); font-size: 12px; line-height: 1.7; color: var(--color-warm-gray-mid); max-width: 520px; }
+  .a-foot .privacy a { color: var(--color-warm-gray-mid); }
+  .a-foot .brand { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .a-foot .brand .glyph { color: var(--color-headers-black); }
+  .a-foot .brand .glyph svg { height: 52px; }
+  .a-foot .brand .wm { font-family: var(--font-serif); font-style: italic; font-size: 20px; color: var(--color-headers-black); }
+
+  /* ════ CONTROL PANEL ═════════════════════════════════════ */
+  .panel { background: #16140f; color: #e9e7e2; font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; padding: 22px 20px 40px; overflow-y: auto; max-height: 100vh; border-left: 1px solid #000; }
+  .panel h2 { font-size: 15px; font-weight: 700; letter-spacing: 0.02em; margin: 0 0 2px; }
+  .panel .tagline { font-size: 12px; line-height: 1.4; color: #9b958a; margin: 0 0 22px; }
+  .grp { margin-bottom: 18px; }
+  .grp > label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #b8b1a4; margin-bottom: 8px; }
+  .seg { display: flex; background: #221f18; border-radius: 7px; padding: 3px; gap: 3px; }
+  .seg button { flex: 1; padding: 8px 6px; border: none; border-radius: 5px; background: none; color: #cfc9bd; font-size: 12.5px; font-weight: 500; cursor: pointer; transition: background 120ms, color 120ms; }
+  .seg button[aria-pressed="true"] { background: #f2efe8; color: #16140f; font-weight: 600; }
+  .seg button:hover:not([aria-pressed="true"]) { color: #fff; }
+  .switch-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #2a261e; }
+  .switch-row:last-child { border-bottom: none; }
+  .switch-row span { font-size: 13px; color: #e3ddd0; }
+  .sw { position: relative; width: 40px; height: 22px; border-radius: 999px; background: #3a352b; border: none; cursor: pointer; transition: background 140ms; flex: none; }
+  .sw[aria-pressed="true"] { background: var(--color-system-blue); }
+  .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform 140ms; }
+  .sw[aria-pressed="true"]::after { transform: translateX(18px); }
+  .divider-line { height: 1px; background: #2a261e; margin: 20px 0; }
+  .readout { background: #0c0b08; border: 1px solid #2a261e; border-radius: 7px; padding: 14px; }
+  .readout .lab { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #7d776c; margin-bottom: 8px; }
+  .readout code { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; line-height: 1.7; color: #8fd3a3; word-break: break-word; white-space: pre-wrap; }
+  .readout .cell { margin-top: 12px; padding-top: 12px; border-top: 1px solid #2a261e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: #e9e7e2; word-break: break-all; }
+  .note { font-size: 11px; line-height: 1.5; color: #7d776c; margin-top: 16px; }
+  .note b { color: #c9b88a; font-weight: 600; }
+
+  /* ── Full-size preview mode ──────────────────────────────── */
+  .mode-btn { display: block; width: 100%; margin: 0 0 18px; padding: 11px 14px; background: #221f18; color: #f2efe8; border: 1px solid #3a352b; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 120ms; font-family: inherit; }
+  .mode-btn:hover { background: #2e2a20; }
+  .float-ctl { position: fixed; top: 16px; right: 16px; z-index: 60; display: none; gap: 8px; align-items: center; font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  body.clean .float-ctl { display: flex; }
+  .float-ctl .mode-btn { width: auto; margin: 0; box-shadow: 0 2px 12px rgba(0,0,0,0.28); }
+  .seg--float { width: auto; box-shadow: 0 2px 12px rgba(0,0,0,0.28); }
+  .seg--float button { padding: 9px 16px; font-size: 12.5px; }
+
+  body.clean { grid-template-columns: 1fr; }
+  body.clean .panel { display: none; }
+  body.clean .stage { padding: 0; max-height: 100vh; align-items: flex-start; }
+  body.clean .device { max-width: 1440px; border: none; border-radius: 0; box-shadow: none; }
+  body.clean .device.is-mobile { max-width: 390px; border: 1px solid var(--color-warm-gray-2); }
+
+  @media (max-width: 880px) {
+    body { grid-template-columns: 1fr; }
+    .panel { max-height: none; border-left: none; border-top: 1px solid #000; }
+    .stage { max-height: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="device" id="device">
+    <nav class="a-nav">
+      <a href="#">Home</a>
+      <span class="wordmark">The Atlantic</span>
+      <a class="nav-r" href="#">Sign out</a>
+    </nav>
+    <div class="trial">
+      <div id="heroLayer"></div>
+      <div class="trial-main" id="trialMain"></div>
+    </div>
+    <div id="sectionsLayer"></div>
+    <footer class="a-foot">
+      <div class="links">
+        <div class="row1">
+          <a href="#">Sign In</a>
+          <a href="#">Visit our Help Center</a>
+          <a href="#">Accounts &amp; Subscription help</a>
+        </div>
+        <div class="privacy">Privacy Policy &nbsp;|&nbsp; Terms &amp; Conditions<br>This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.</div>
+      </div>
+      <div class="brand">
+        <span class="glyph" id="footGlyph"></span>
+        <span class="wm">The Atlantic</span>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<aside class="panel">
+  <h2>Configurable Trials</h2>
+  <p class="tagline">Built to match the Figma "Third-Party Payment Options" frame. Every knob is a test cell.</p>
+
+  <button class="mode-btn" id="enterClean">⤢&nbsp;&nbsp;Full-size preview (hide controls)</button>
+
+  <div class="grp"><label>Headline</label><div class="seg" data-key="headline"><button data-val="offer">Offer-led</button><button data-val="value">Value-led</button></div></div>
+  <div class="grp"><label>Trial length</label><div class="seg" data-key="length"><button data-val="week">1 week</button><button data-val="month">1 month</button></div></div>
+  <div class="grp"><label>Trial price</label><div class="seg" data-key="price"><button data-val="1">$1 intro</button><button data-val="free">Free</button></div></div>
+  <div class="grp"><label>Plan presentation</label><div class="seg" data-key="layout"><button data-val="radio">Radio cards</button><button data-val="cards">Select cards</button></div></div>
+  <div class="grp"><label>Conversion path</label><div class="seg" data-key="payment"><button data-val="inline">3rd-party pay</button><button data-val="checkout">→ Checkout</button></div></div>
+
+  <div class="divider-line"></div>
+
+  <div class="grp">
+    <label>Page sections</label>
+    <div class="switch-row"><span>Hero images</span><button class="sw" data-key="hero"></button></div>
+    <div class="switch-row"><span>Price badge</span><button class="sw" data-key="badge"></button></div>
+    <div class="switch-row"><span>What's included</span><button class="sw" data-key="included"></button></div>
+    <div class="switch-row"><span>Skip-the-trial banner</span><button class="sw" data-key="skip"></button></div>
+    <div class="switch-row"><span>FAQ / Help</span><button class="sw" data-key="faq"></button></div>
+  </div>
+
+  <div class="grp"><label>Viewport</label><div class="seg" data-key="device"><button data-val="desktop">Desktop</button><button data-val="mobile">Mobile</button></div></div>
+
+  <div class="divider-line"></div>
+
+  <div class="readout">
+    <div class="lab">Active config</div>
+    <code id="configCode"></code>
+    <div class="cell" id="cellName"></div>
+  </div>
+  <p class="note"><b>CTA is Atlantic Red</b> to match the Figma — note this breaks the accounts design-system rule (System blue carries action). Flag for design before ship.</p>
+</aside>
+
+<div class="float-ctl">
+  <div class="seg seg--float" data-key="device">
+    <button data-val="desktop">Desktop</button>
+    <button data-val="mobile">Mobile</button>
+  </div>
+  <button class="mode-btn" id="exitClean">Show controls</button>
+</div>
+
+<script>
+const GLYPH = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 268" fill="currentColor"><path d="M 96.613 0.389 C 92.12 4.874 85.754 8.985 81.26 10.481 C 79.763 10.854 79.388 11.228 79.013 12.722 L 25.464 237.726 C 21.345 255.667 16.102 259.031 1.872 260.152 C 0.749 260.152 0 260.899 0 262.02 L 0 266.132 C 0 267.253 0.749 268 1.872 268 L 53.174 268 C 54.298 268 55.048 267.253 55.048 266.132 L 55.048 262.02 C 55.048 260.899 54.298 260.152 53.174 260.152 C 34.077 260.152 32.204 254.545 35.949 238.848 L 44.936 200.349 C 45.311 199.229 46.06 198.481 47.183 198.481 L 100.732 198.481 C 101.856 198.481 102.603 199.229 102.979 200.349 L 113.091 246.696 C 115.338 256.788 111.591 259.031 98.86 260.152 C 97.737 260.152 96.988 260.899 96.988 262.02 L 96.988 266.132 C 96.988 267.253 97.737 268 98.86 268 L 174.128 268 C 175.253 268 176 267.253 176 266.132 L 176 262.02 C 176 260.899 175.253 260.152 174.128 260.152 C 162.521 259.031 157.652 257.161 155.405 246.696 L 98.86 1.136 C 98.486 0.015 97.362 -0.358 96.613 0.389 L 96.613 0.389 Z M 49.056 190.259 C 47.932 190.259 47.559 189.511 47.559 188.39 L 73.771 76.636 C 74.146 74.767 75.644 74.767 76.018 76.636 L 100.358 188.39 C 100.358 189.511 99.984 190.259 98.861 190.259 L 49.056 190.259 Z"/></svg>`;
+const IMG = { heroLeft:'assets/figma/hero-left.png', phone:'assets/figma/incl-app.png', audio:'assets/figma/incl-audio.png', cover1:'assets/figma/cover1.png', cover2:'assets/figma/cover2.png', cover3:'assets/figma/cover3.png' };
+
+const config = { headline:"offer", length:"week", price:"1", layout:"radio", payment:"inline", hero:true, badge:false, included:true, skip:true, faq:true, device:"desktop" };
+let selectedPlan = "digital";
+let includedTab = "digital";
+let openFaq = -1;
+
+const PLANS = [
+  { id:"digital", name:"Digital", price:"$79.99/year", desc:"Unlimited access on any device, <em>The Atlantic</em> app, narrated articles, games, and more" },
+  { id:"print", name:"Print & Digital", price:"$89.99/year", desc:"All the benefits of a digital subscription, along with 12 issues of the print magazine and a free tote" },
+];
+
+const FEATURES = {
+  digital: [
+    { h:"<em>The Atlantic</em> app", p:"Read any story, anywhere you go. In the app, you'll find a (finite) feed of today's must-reads, new games refreshed every morning, and our latest journalism to save and enjoy offline.", art:`<div class="inc-art"><img src="${IMG.phone}" alt="The Atlantic app on iPhone"></div>` },
+    { h:"Audio articles and podcasts", p:"From quick listens to deeper dives, hear narrated versions of <em>Atlantic</em> stories. Listen to podcasts like <em>Radio Atlantic</em> with Hanna Rosin, <em>Galaxy Brain</em> with Charlie Warzel, and more.", art:`<div class="inc-art"><img src="${IMG.audio}" alt="Atlantic podcasts"></div>` },
+    { h:"All of <em>The Atlantic</em>, past and present", p:"Explore a digital archive dating back to 1857—from Ernest Hemingway's first published short story to Ta-Nehisi Coates's case for reparations to Jeffrey Goldberg's Signalgate reporting.", art:`<div class="inc-covers"><img src="${IMG.cover1}" alt=""><img src="${IMG.cover2}" alt=""><img src="${IMG.cover3}" alt=""></div>` },
+  ],
+  print: [
+    { h:"10 print issues a year", p:"The magazine mailed to your door, with cover-to-cover reporting, essays, and fiction — plus annual collector's editions.", art:`<div class="inc-covers"><img src="${IMG.cover1}" alt=""><img src="${IMG.cover2}" alt=""><img src="${IMG.cover3}" alt=""></div>` },
+    { h:"Everything in Digital", p:"The full app experience, narrated articles, games, podcasts, and the complete digital archive back to 1857.", art:`<div class="inc-art"><img src="${IMG.phone}" alt="The Atlantic app on iPhone"></div>` },
+    { h:"A free tote, on us", p:"Every Print &amp; Digital subscription ships with The Atlantic canvas tote — a small thank-you for reading in full.", art:`<div class="inc-art"><img src="${IMG.audio}" alt="The Atlantic tote"></div>` },
+  ],
+};
+
+const FAQS = [
+  { q:"Purchase a subscription", a:"Choose a plan above and complete checkout. Your trial begins immediately and converts to a full subscription when it ends." },
+  { q:"Difference between magazine and online pieces", a:"Your subscription includes both — the print magazine and unlimited access to everything published at theatlantic.com." },
+  { q:"See all devices supported by The Atlantic", a:"The Atlantic works on web, iOS, and Android, plus Apple News+ for digital subscribers." },
+  { q:"Know when to expect your first issue", a:"Print issues arrive within 4–6 weeks of starting a Print & Digital subscription." },
+  { q:"Frequently asked questions about our new subscription service", a:"Visit our Help Center for answers on billing, account access, and gift subscriptions." },
+];
+
+/* ── derived copy ─────────────────────────────────────────── */
+function lengthWord() { return config.length === "week" ? "week" : "month"; }
+function durationText() { return config.length === "week" ? "7-day" : "30-day"; }
+function priceWord() { return config.price === "free" ? "free" : "$1"; }
+function badgeText() { const dur = config.length === "week" ? "THE FIRST WEEK" : "30 DAYS"; return config.price === "free" ? `FREE FOR ${dur}` : `$1 FOR ${dur}`; }
+
+/* ── renderers ────────────────────────────────────────────── */
+function heroHTML() {
+  if (!(config.hero && config.device === "desktop")) return "";
+  return `<img class="hero-img hero-left" src="${IMG.heroLeft}" alt="">
+          <img class="hero-img hero-right" src="${IMG.phone}" alt="">`;
+}
+function radioCardsHTML() {
+  return `<div class="fcards">` + PLANS.map(p => `
+    <div class="fcard" role="radio" aria-checked="${selectedPlan === p.id}" tabindex="0" data-plan="${p.id}">
+      <div class="fcard-top">
+        <span class="fradio"></span>
+        <span class="fcard-name">${p.name}</span>
+        <span class="fcard-price">${p.price}</span>
+      </div>
+      <p class="fcard-desc">${p.desc}</p>
+    </div>`).join("") + `</div>`;
+}
+function selectCardsHTML() {
+  return `<div class="selcards">` + PLANS.map(p => `
+    <div class="selcard" aria-checked="${selectedPlan === p.id}" data-plan="${p.id}">
+      <div class="pname">${p.name}</div>
+      <div class="pprice">${p.price}</div>
+      <div class="pdesc">${p.desc}</div>
+      <button class="btn ${selectedPlan === p.id ? "btn--cc" : "btn--ccout"}" data-plan="${p.id}">SELECT</button>
+    </div>`).join("") + `</div>`;
+}
+function payHTML() {
+  if (config.layout === "cards") return "";
+  if (config.payment === "inline") {
+    return `<div class="pay-stack">
+      <button class="btn btn--cc">CREDIT CARD</button>
+      <button class="btn btn--black"><span class="paylogo">PayPal</span></button>
+      <button class="btn btn--black">&#63743;&nbsp;Pay</button>
+    </div>`;
+  }
+  return `<button class="btn btn--cc">CONTINUE TO PAYMENT</button>`;
+}
+function includedHTML() {
+  if (!config.included) return "";
+  const rows = FEATURES[includedTab].map(f => `
+    <div class="inc-row"><div><h4>${f.h}</h4><p>${f.p}</p></div>${f.art}</div>`).join("");
+  return `<section class="section">
+    <h2 class="section-h">What's included?</h2>
+    <p class="section-sub">Every plan comes with unlimited access to our daily journalism. Here's what else you'll get:</p>
+    <div class="inc-toggle">
+      <button class="inc-tab" role="tab" aria-selected="${includedTab === "digital"}" data-tab="digital">Digital</button>
+      <button class="inc-tab" role="tab" aria-selected="${includedTab === "print"}" data-tab="print">Print &amp; Digital</button>
+    </div>
+    <div class="inc-rows">${rows}</div>
+  </section>`;
+}
+function skipHTML() {
+  if (!config.skip) return "";
+  return `<section class="skip">
+    <p class="skip-rubric">Skip the Trial</p>
+    <p class="skip-quote">Gift subscriptions. An academic subscription for students and educators. A Premium plan for our most generous supporters. Explore all of The Atlantic's subscription options today.</p>
+    <button class="skip-btn">See All Plans</button>
+  </section>`;
+}
+function faqHTML() {
+  if (!config.faq) return "";
+  const rows = FAQS.map((f, i) => `
+    <div class="faq-row ${openFaq === i ? "open" : ""}">
+      <button class="faq-q" data-faq="${i}">${f.q}<span class="chev">&#9662;</span></button>
+      <div class="faq-a">${f.a}</div>
+    </div>`).join("");
+  return `<section class="faqsec">
+    <h2 class="section-h">How can we help?</h2>
+    <div class="divider-rule"></div>
+    <div class="faq">${rows}</div>
+  </section>`;
+}
+
+function render() {
+  document.getElementById("footGlyph").innerHTML = GLYPH;
+  document.getElementById("device").classList.toggle("is-mobile", config.device === "mobile");
+
+  document.getElementById("heroLayer").innerHTML = heroHTML();
+
+  const main = document.getElementById("trialMain");
+  main.className = "trial-main layout-" + config.layout;
+
+  const headline = config.headline === "offer"
+    ? `<h1 class="headline">Try one ${lengthWord()} of <em>The Atlantic</em> for ${priceWord()}.</h1>
+       <p class="dek">Your ${durationText()} trial features all the benefits of a regular subscription. Once your trial ends, your subscription will begin.</p>`
+    : `<h1 class="headline">Journalism that explains America and the world.</h1>`;
+
+  const planBlock = config.layout === "radio" ? radioCardsHTML() : selectCardsHTML();
+
+  main.innerHTML =
+    (config.badge ? `<div class="center"><span class="badge">${badgeText()}</span></div>` : "") +
+    headline + planBlock + payHTML() +
+    `<p class="fineprint">Tax may apply. Trial limited to one per person. For Print &amp; Digital subscriptions mailed outside of the US, add international shipping (calculated at checkout).</p>`;
+
+  document.getElementById("sectionsLayer").innerHTML = includedHTML() + skipHTML() + faqHTML();
+
+  wireStageEvents();
+  renderReadout();
+}
+
+function renderReadout() {
+  const c = config;
+  document.getElementById("configCode").textContent =
+`headline : ${c.headline}
+length   : ${c.length}
+price    : ${c.price}
+layout   : ${c.layout}
+path     : ${c.payment}
+sections : ${[c.hero&&"hero",c.badge&&"badge",c.included&&"incl",c.skip&&"skip",c.faq&&"faq"].filter(Boolean).join(" ")||"none"}`;
+  document.getElementById("cellName").textContent =
+    `trial_${c.length}_${c.price==="free"?"free":"1usd"}_${c.headline==="offer"?"offr":"valu"}_${c.layout}_${c.payment==="inline"?"3pp":"chkt"}`;
+}
+
+/* ── events ───────────────────────────────────────────────── */
+function wireStageEvents() {
+  document.querySelectorAll("[data-plan]").forEach(el => el.addEventListener("click", () => { selectedPlan = el.getAttribute("data-plan"); render(); }));
+  document.querySelectorAll("[data-tab]").forEach(el => el.addEventListener("click", () => { includedTab = el.getAttribute("data-tab"); render(); }));
+  document.querySelectorAll("[data-faq]").forEach(el => el.addEventListener("click", () => { const i = +el.getAttribute("data-faq"); openFaq = openFaq === i ? -1 : i; render(); }));
+}
+document.querySelectorAll(".seg").forEach(seg => {
+  const key = seg.getAttribute("data-key");
+  seg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { config[key] = b.getAttribute("data-val"); syncPanel(); render(); }));
+});
+document.querySelectorAll(".sw").forEach(sw => {
+  const key = sw.getAttribute("data-key");
+  sw.addEventListener("click", () => { config[key] = !config[key]; syncPanel(); render(); });
+});
+function syncPanel() {
+  document.querySelectorAll(".seg").forEach(seg => {
+    const key = seg.getAttribute("data-key");
+    seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", config[key] === b.getAttribute("data-val")));
+  });
+  document.querySelectorAll(".sw").forEach(sw => sw.setAttribute("aria-pressed", !!config[sw.getAttribute("data-key")]));
+}
+
+document.getElementById("enterClean").addEventListener("click", () => document.body.classList.add("clean"));
+document.getElementById("exitClean").addEventListener("click", () => document.body.classList.remove("clean"));
+
+syncPanel();
+render();
+</script>
+</body>
+</html>

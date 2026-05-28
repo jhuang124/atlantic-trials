@@ -1,0 +1,509 @@
+/* ─────────────────────────────────────────────────────────────
+   The Atlantic — Accounts Design System 2.1
+   Tokens for accounts.theatlantic.com surface.
+
+   SOURCE: Figma file MlOzHK8UO2Env82z8CjiNv
+           "⚙️ Design System: Accounts Site"
+           Library key lk-c19049080ec23598...
+
+   SOURCING RULE: every CSS custom property below carries either
+     /* Figma: <node-id-or-token-name> */     — extracted from Figma
+     /* inherited from atlantic-design */     — copied from editorial
+   No value without a source. See debug/figma-source-map.md.
+
+   See also: debug/inventory.md  (Phase A inventory)
+             debug/figma-source-map.md (per-token source map)
+   ───────────────────────────────────────────────────────────── */
+
+/* ── Adobe Garamond Pro (local) ────────────────────────────── */
+@font-face {
+  font-family: 'AGaramondPro';
+  font-style: normal; font-weight: 400; font-display: swap;
+  src: url('fonts/AGaramondPro-Regular.woff2') format('woff2'),
+       url('fonts/AGaramondPro-Regular.woff')  format('woff');
+}
+@font-face {
+  font-family: 'AGaramondPro';
+  font-style: italic; font-weight: 400; font-display: swap;
+  src: url('fonts/AGaramondPro-Italic.woff2') format('woff2'),
+       url('fonts/AGaramondPro-Italic.woff')  format('woff');
+}
+@font-face {
+  font-family: 'AGaramondPro';
+  font-style: normal; font-weight: 600; font-display: swap;
+  src: url('fonts/AGaramondPro-Semibold.woff2') format('woff2'),
+       url('fonts/AGaramondPro-Semibold.woff')  format('woff');
+}
+@font-face {
+  font-family: 'AGaramondPro';
+  font-style: italic; font-weight: 600; font-display: swap;
+  src: url('fonts/AGaramondPro-SemiboldItalic.woff2') format('woff2'),
+       url('fonts/AGaramondPro-SemiboldItalic.woff')  format('woff');
+}
+@font-face {
+  font-family: 'AGaramondPro';
+  font-style: normal; font-weight: 700; font-display: swap;
+  src: url('fonts/AGaramondPro-Bold.woff2') format('woff2'),
+       url('fonts/AGaramondPro-Bold.woff')  format('woff');
+}
+@font-face {
+  font-family: 'AGaramondPro';
+  font-style: italic; font-weight: 700; font-display: swap;
+  src: url('fonts/AGaramondPro-BoldItalic.woff2') format('woff2'),
+       url('fonts/AGaramondPro-BoldItalic.woff')  format('woff');
+}
+
+/* ── Atlantic Condensed (local) ────────────────────────────── */
+@font-face { font-family: 'AtlanticCondensed'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('fonts/AtlanticCondensed-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'AtlanticCondensed'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url('fonts/AtlanticCondensed-Medium.woff2') format('woff2'); }
+@font-face { font-family: 'AtlanticCondensed'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url('fonts/AtlanticCondensed-Bold.woff2') format('woff2'); }
+
+/* ── Logic Monospace (local) ──────────────────────────────── */
+@font-face { font-family: 'LogicMonospace'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('fonts/LogicMonospace-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'LogicMonospace'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url('fonts/LogicMonospace-Medium.woff2') format('woff2'); }
+@font-face { font-family: 'LogicMonospace'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url('fonts/LogicMonospace-Bold.woff2') format('woff2'); }
+
+/* ── Graphik (local) ──────────────────────────────────────── */
+@font-face { font-family: 'Graphik'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('fonts/Graphik-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Graphik'; font-style: normal; font-weight: 600; font-display: swap;
+  src: url('fonts/Graphik-Semibold.woff2') format('woff2'); }
+@font-face { font-family: 'Graphik'; font-style: normal; font-weight: 900; font-display: swap;
+  src: url('fonts/Graphik-Super.woff2') format('woff2'); }
+
+:root {
+
+  /* ─── Font family stacks ─────────────────────────────────── */
+  --font-serif:   "AGaramondPro", Garamond, Georgia, Times, serif;
+    /* Figma: PSP & Trials/Three Card Layout/Heading 1 (node 10083:89316), family "Adobe Garamond Pro" */
+  --font-display: "AtlanticCondensed", Bodoni, Georgia, serif;
+    /* Figma: PSP & Trials/Two Card Layout/Heading 1 (Frame 2315 node 6535:185249), family "Atlantic Condensed" */
+  --font-sans:    "Graphik", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    /* Figma: Global/Info Label (node 3471:70172), family "Graphik" */
+  --font-mono:    "LogicMonospace", "Courier New", Courier, ui-monospace, SFMono-Regular, Menlo, monospace;
+    /* Figma: Global/Button Text (node 3463:69705), family "Logic Monospace". Fallback chain ("Courier New", "Courier Prime") from Fall Back Fonts section node 17123:1723. */
+  --font-input:   Arial, "Helvetica Neue", Helvetica, sans-serif;
+    /* Figma: Global/Field Input Text (node 3471:70172), family "Arial" — explicit, used inside form input fields */
+  --font-display-custom: "AGaramondPro", Garamond, Georgia, serif;
+    /* Figma: PSP & Trials/Three Card Layout/Heading 2 (node 10083:89317), family "Atlantic" style 190927.
+       Typography card labels it "Family: Garamond" — proprietary Atlantic-cut Garamond.
+       The font is NOT in local fonts/ so we fall back to AGaramondPro Regular. */
+
+  /* ─── Brand colors — "1 Base Tokens" / Colors section ────── */
+  --color-red:                #DD1001;   /* Figma: Colors/Atlantic Red - #DD1001 (section 16000:148661) */
+  --color-red-dark:           #B1383C;   /* Figma: Colors/Dark Red - B1383C (section 16000:148661) */
+  --color-red-bg:             #FFF4F3;   /* Figma: Colors/Pastel Red - FFF4F3 (section 16000:148661) */
+  --color-atlantic-black:     #2C2825;   /* Figma: Colors/Faded Black - 2C2825 (section 16000:148661) */
+  --color-headers-black:      #000000;   /* Figma: Colors/Black - 000000 (section 16000:148661); also colors/text/headers-black on field components */
+  --color-white:              #FFFFFF;   /* Figma: Colors/White - FFFFFF (section 16000:148661) */
+  --color-warm-white:         #F8F7F4;   /* Figma: Colors/Light Warm Gray (section 16000:148661, name typoed as F8FYF4 in Figma) */
+  --color-page-bg:            #F8F7F4;   /* inherited from atlantic-design — Figma does not expose page-bg as a separate token; same value as warm-white */
+  --color-warm-gray-2:        #E7E3DB;   /* Figma: Colors/Warm Gray 2 - E7E3DB and Cards/Card Outline-Stroke (section 16000:148661) */
+  --color-warm-gray-mid:      #6F6C69;   /* Figma: Colors/Warm Mid Gray - 6f6c69 (section 16000:148661); also colors/warm-mid-gray---6f6c69 */
+  --color-warm-gray-dark:     #45423F;   /* Figma: Colors/Dark Warm Gray - 45423F (section 16000:148661) */
+
+  /* ─── Action / system blue ───────────────────────────────── */
+  --color-system-blue:        #166999;   /* Figma: Colors/Teal - 166999 (section 16000:148661) */
+  --color-system-blue-hover:  #10537A;   /* Figma: Colors/Dark Teal - 10537A (section 16000:148661) */
+  --color-system-blue-bg:     #F0F6FF;   /* Figma: Colors/Pastel Blue - F0F6FF (section 16000:148661) */
+  --color-link:               #166999;   /* Figma: colors/buttons/text-only/blue/default (node 3463:69745). v2.1 marked this inherited — that was wrong, the token exists in Figma and resolves to the same hex as --color-system-blue. */
+  --color-link-hover:         #10537A;   /* Figma: colors/buttons/text-only/blue/hover (node 3740:82066). Pairs with --color-link. */
+
+  /* ─── Semantic ───────────────────────────────────────────── */
+  --color-success:            #307F3D;   /* Figma: Colors/Green - 307F3D (section 16000:148661) */
+  --color-danger:             #DD1001;   /* inherited from atlantic-design — destructive reuses brand red; no separate Figma token */
+  --color-error:              #B1283C;   /* Figma: colors/fields-&-forms/error (node 4153:93241). Note: differs from --color-red-dark #B1383C; preserved per Figma. */
+
+  /* ─── Card surface ───────────────────────────────────────── */
+  --color-card-bg:            #FFFFFF;   /* Figma: Colors/Cards/Card Background (node 15796:314381, Breakpoints frame) */
+  --color-card-outline:       #E7E3DB;   /* Figma: Colors/Cards/Outline / Cards/Card Outline - Stroke (sections 16000:148661, 15796:314381) */
+
+  /* ─── Form fields ────────────────────────────────────────── */
+  --color-field-fill:         #FFFFFF;   /* Figma: --fields/fill / --colors/fields-&-forms/fill (node 3471:70172) */
+  --color-field-outline:      #6F6C69;   /* Figma: --fields/outline (node 3471:70172) */
+  --color-field-outline-active:#000000;  /* Figma: --colors/fields-&-forms/active (node 3471:70151, Active state border) */
+  --color-field-text-user:    #000000;   /* Figma: --colors/fields-&-forms/text---user-inputed (node 3471:70151) */
+  --color-field-text-placeholder: #6F6C69; /* Figma: --fields/interior-text (node 4153:90728, Field Interior/Free Text) */
+  --color-field-text-label:   #000000;   /* Figma: --fields/external-text (node 3471:70172). v2.0 used #4A4A4A — that was wrong. */
+  --color-field-error:        #B1283C;   /* Figma: --colors/fields-&-forms/error (node 4153:93241) */
+  --color-field-error-glow:   #FFF4F3;   /* Figma: error state shadow color (node 4153:93241, "shadow-[0px_0px_0px_3px_#fff4f3]"). New in v2.1. */
+
+  /* Form Field Locked state — added in v2.2 */
+  --color-field-fill-locked:    #FBFBFB; /* Figma: --fields/fill in Locked mode (node 3471:70184) */
+  --color-field-outline-locked: #E7E3DB; /* Figma: --fields/outline in Locked mode (node 3471:70184) */
+  --color-field-text-locked:    #ABA9A8; /* Figma: --fields/external-text + --fields/interior-text in Locked mode (node 3471:70184). Both label and input collapse to dim gray. */
+  /* Form Field Filled state: uses --color-field-fill (white) + --color-field-outline (#6F6C69) + --color-field-text-user (#000) — no new tokens needed (Figma node 3471:70339 verified). */
+
+  /* ─── Button color tokens (component-scoped, from Figma) ─── */
+  /* Default state — solid */
+  --color-btn-solid-black-bg:        #2C2825;   /* Figma: colors/buttons/solid/black/background-fill (node 3463:69705) */
+  --color-btn-solid-black-text:      #FFFFFF;   /* Figma: colors/buttons/solid/black/text (node 3463:69705) */
+  --color-btn-solid-red-bg:          #DD1001;   /* Figma: colors/buttons/solid/red/background-fill (node 3744:82162) */
+  --color-btn-solid-red-text:        #FFFFFF;   /* Figma: colors/buttons/solid/red/text (node 3744:82162) */
+  /* Default state — outlined */
+  --color-btn-outline-blue-bg:       #F0F6FF;   /* Figma: colors/buttons/outlined/blue/background-fill (node 3463:69707) */
+  --color-btn-outline-blue-stroke:   #166999;   /* Figma: colors/buttons/outlined/blue/outline-&-text (node 3463:69707) */
+  --color-btn-outline-red-bg:        #FFF4F3;   /* Figma: colors/buttons/outlined/red/background-fill (node 3744:82183) */
+  --color-btn-outline-red-stroke:    #DD1001;   /* Figma: colors/atlantic-red/atlantic-red:-dd1001 (node 3744:82183) */
+  /* Default state — Warm Gray (added v2.2; low-emphasis option with black border + text) */
+  --color-btn-warm-gray-bg:          #E7E3DB;   /* Figma: colors/warm-gray-2---e7e3db (node 11780:344091) */
+  --color-btn-warm-gray-stroke:      #000000;   /* Figma: colors/black-&-white/black:-000000 (node 11780:344091) */
+  --color-btn-warm-gray-text:        #000000;   /* Figma: colors/black-&-white/black:-000000 (node 11780:344091) */
+
+  /* Hover state — bg + border + text shift (added v2.2; same dimensions as Default) */
+  --color-btn-solid-black-bg-hover:    #45423F; /* Figma: colors/buttons/solid/black/background-hover-fill (node 3744:82291). Text stays white. */
+  --color-btn-solid-red-bg-hover:      #B1383C; /* Figma: colors/buttons/solid/red/background-hover (node 3744:82155). Text stays white. */
+  --color-btn-outline-blue-bg-hover:   #10537A; /* Figma: colors/buttons/outlined/blue/background-hover (node 3744:82186). Outlined becomes filled on hover — border + bg both this color, text flips to white. */
+  --color-btn-outline-red-bg-hover:    #B1383C; /* Figma: colors/buttons/outlined/red/background-hover (node 3744:82189). Same fill-on-hover pattern as Blue outlined; text flips to white. */
+  --color-btn-warm-gray-bg-hover:      #45423F; /* Figma: aliases colors/buttons/solid/black/background-hover-fill (node 11780:344093). Border stays black, text flips to white. */
+  --color-btn-hover-text-light:        #FFFFFF; /* Figma: text color for outlined-button hover states (matches --colors/buttons/outlined/blue/text-hover and outlined/red/text-hover, both resolving to white). */
+
+  /* Inactive state — uniform across all 5 colors (added v2.2; no border, no color-scoped tokens) */
+  --color-btn-inactive-bg:             #D9D9D9; /* Figma: --colors/buttons/inactive-background (verified on nodes 3463:69735 Black, 3744:82275 Blue, 3744:82265 Account Red; Red 3744:82255 + Warm Gray 11780:344095 inferred from uniform pattern). */
+  --color-btn-inactive-text:           #ABA9A8; /* Figma: --colors/buttons/inactive-text (same nodes). Outlined variants drop their border on inactive. */
+
+  /* ─── Text Link tokens (added v2.2 from variant matrix 15796:314382) ─── */
+  /* Default — text + bottom-border same color */
+  --color-link-black:        #2C2825;   /* Figma: colors/buttons/text-only/black/default (node 3740:82048) */
+  --color-link-blue:         #166999;   /* Figma: colors/buttons/text-only/blue/default (node 3463:69745). Same hex as --color-system-blue. */
+  --color-link-red:          #DD1001;   /* Figma: aliases colors/buttons/outlined/red/outline-&-text on the Red text link (node 3740:82072). Quirk — only Default Red aliases the outlined-button token; Hover Red has its own text-only token. */
+  /* Hover — text darkens; underline removed (the border-b drops on hover per Figma) */
+  --color-link-black-hover:  #45423F;   /* Figma: colors/buttons/text-only/black/hover (node 3740:82063). Same hex as --color-btn-solid-black-bg-hover. */
+  --color-link-blue-hover:   #10537A;   /* Figma: colors/buttons/text-only/blue/hover (node 3740:82066). Same hex as --color-system-blue-hover. */
+  --color-link-red-hover:    #B1383C;   /* Figma: colors/buttons/text-only/red/hover (node 3740:82069). Same hex as --color-btn-solid-red-bg-hover. */
+  /* Inactive — collapses to global inactive-text (underline stays) */
+  --color-link-inactive:     #ABA9A8;   /* Figma: --colors/buttons/inactive-text (verified on nodes 3740:82054 Black, 3740:82057 Blue; Red 3740:82060 inferred from uniform pattern). */
+
+  /* Text link dimensions */
+  --link-padding-bottom:     4px;       /* Figma: pb-[4px] on Black + Red variants (nodes 3740:82048, 3740:82072). Blue Default uses pb-[3px] (node 3463:69745) — Figma inconsistency; canonical = 4px. */
+  --link-line-height:        18px;      /* Figma: leading-[18px] on Black + Red text links (nodes 3740:82048, 3740:82072). Differs from button label which uses leading-1.1. */
+
+  /* ─── Type styles — resolved from get_design_context ─────── */
+
+  /* Button label */
+  --type-button-family:       var(--font-mono);  /* Figma: Global/Button Text, family "Logic Monospace" (node 3463:69705) */
+  --type-button-weight:       500;               /* Figma: Global/Button Text, style "Medium" (node 3463:69705) */
+  --type-button-size:         16px;              /* Figma: Global/Button Text, size 16 (node 3463:69705). v2.0 had 14px — wrong. */
+  --type-button-lh:           1.1;               /* Figma: Global/Button Text, lineHeight 1.100000023841858 (node 3463:69705) */
+
+  /* Field label */
+  --type-field-label-family:  var(--font-sans);  /* Figma: Global/Info Label, family "Graphik" (node 3471:70172) */
+  --type-field-label-size:    12px;              /* Figma: Global/Info Label, size 12 (node 3471:70172) */
+  --type-field-label-lh:      14px;              /* Figma: Global/Info Label, lineHeight 14 (node 3471:70172) */
+
+  /* Field input */
+  --type-field-input-family:  var(--font-input); /* Figma: Global/Field Input Text, family "Arial" (node 3471:70172) */
+  --type-field-input-size:    16px;              /* Figma: Global/Field Input Text, size 16 (node 3471:70172) */
+  --type-field-input-lh:      1.3;               /* Figma: Global/Field Input Text, lineHeight 1.2999999523162842 (node 3471:70172) */
+
+  /* Utility surface — H1 */
+  --type-utility-h1-family:   var(--font-serif); /* Figma: Utility/Heading 1 (Frame 2313 node 6535:185247) family "Adobe Garamond Pro" */
+  --type-utility-h1-weight:   400;               /* Figma: Utility/Heading 1, weight 400 (Frame 2313) */
+  --type-utility-h1-size:     40px;              /* Figma: Utility Pages ⚙️/Heading 1 Size = 40 (Frame 2313) */
+  --type-utility-h1-lh:       1.1;               /* Figma: Utility/Heading 1, lineHeight 1.1 (Frame 2313) */
+
+  /* Utility surface — H2 */
+  --type-utility-h2-family:   var(--font-serif); /* Figma: Utility/Heading 2 (Frame 2313) family "Adobe Garamond Pro" */
+  --type-utility-h2-weight:   400;               /* Figma: Utility/Heading 2, weight 400 */
+  --type-utility-h2-size:     30px;              /* Figma: Utility Pages ⚙️/Heading 2 Size = 30 */
+  --type-utility-h2-lh:       1.15;              /* Figma: Utility/Heading 2, lineHeight 1.15 */
+
+  /* Utility surface — body (Garamond) */
+  --type-utility-body-garamond-family: var(--font-serif); /* Figma: Utility/Paragraph (Garamond), node 6535:85872 */
+  --type-utility-body-garamond-size:   22px;              /* Figma: Utility Pages ⚙️/Paragraph Size (Garamond) = 22 */
+  --type-utility-body-garamond-lh:     1.5;               /* Figma: Utility/Paragraph (Garamond), lineHeight 1.5 (node 6535:85872) */
+
+  /* Utility surface — body (Graphik) */
+  --type-utility-body-graphik-family:  var(--font-sans);  /* Figma: Utility/Paragraph Body (Graphik), family "Graphik" (Frame 2313) */
+  --type-utility-body-graphik-size:    18px;              /* Figma: Utility Pages ⚙️/Paragraph and Meta Info Size = 18 */
+  --type-utility-body-graphik-lh:      24px;              /* Figma: Utility/Paragraph Body (Graphik), lineHeight 24 */
+
+  /* Utility surface — form input label (shortcut) */
+  --type-utility-label-family: var(--font-sans);          /* Figma: Utility/Form Input Label, family "Graphik" (Frame 2313) */
+  --type-utility-label-size:   12px;                      /* Figma: Utility/Form Input Label, size 12 */
+  --type-utility-label-lh:     14px;                      /* Figma: Utility/Form Input Label, lineHeight 14 */
+
+  /* Checkout surface — H1 */
+  --type-checkout-h1-family:  var(--font-serif);          /* Figma: Checkout/Checkout H1, family "Adobe Garamond Pro" (Frame 10083:108885) */
+  --type-checkout-h1-weight:  400;                        /* Figma: Checkout/Checkout H1, weight 400 */
+  --type-checkout-h1-size:    40px;                       /* Figma: Checkout 🛒/Type/Header 1 Size = 40 */
+  --type-checkout-h1-lh:      1.1;                        /* Figma: Checkout/Checkout H1, lineHeight 1.1 */
+
+  /* PSP Three Card surface — H1 */
+  --type-psp3-h1-family:      var(--font-serif);          /* Figma: PSP & Trials/Three Card Layout/Heading 1, family "Adobe Garamond Pro" (node 10083:89316) */
+  --type-psp3-h1-size:        45px;                       /* Figma: PSP & Trails 🛍️/Triple Card/Type/Heading 1 Size = 45 */
+  --type-psp3-h1-lh:          54px;                       /* Figma: PSP & Trails 🛍️/Triple Card/Type/Heading 1 Line Height = 54 */
+
+  /* PSP Three Card surface — H2 (the "Atlantic" 190927 family) */
+  --type-psp3-h2-family:      var(--font-display-custom); /* Figma: PSP & Trials/Three Card Layout/Heading 2, family "Atlantic" style 190927 (node 10083:89317). Local fallback is AGaramondPro — typography card itself labels this style "Family: Garamond". */
+  --type-psp3-h2-size:        40px;                       /* Figma: PSP & Trails 🛍️/Triple Card/Type/Heading 2 Size = 40 (node 10083:89317) */
+  --type-psp3-h2-lh:          54px;                       /* Figma: PSP & Trails 🛍️/Triple Card/Type/Heading 2 Line Height = 54 (node 10083:89317) */
+  --type-psp3-h2-transform:   uppercase;                  /* Figma: rendered uppercase in card (node 10083:89317 has "uppercase" class) */
+
+  /* PSP Three Card surface — H3 */
+  --type-psp3-h3-family:      var(--font-serif);          /* Figma: PSP & Trials/Three Card Layout/Heading 3, family "Adobe Garamond Pro" (node 10083:89318) */
+  --type-psp3-h3-size:        28px;                       /* Figma: PSP3 Heading 3 size 28 */
+  --type-psp3-h3-lh:          34px;                       /* Figma: PSP3 Heading 3 lineHeight 34 */
+
+  /* PSP Three Card surface — paragraph */
+  --type-psp3-body-family:    var(--font-sans);           /* Figma: PSP & Trials/Three Card Layout/Paragraph, family "Graphik" */
+  --type-psp3-body-size:      16px;                       /* Figma: PSP3 Paragraph size 16 */
+  --type-psp3-body-lh:        27px;                       /* Figma: PSP3 Paragraph lineHeight 27 */
+
+  /* PSP Two Card surface — H1 (the only place AtlanticCondensed appears) */
+  --type-psp2-h1-family:      var(--font-display);        /* Figma: PSP & Trials/Two Card Layout/Heading 1, family "Atlantic Condensed" (Frame 2315 node 6535:185249) */
+  --type-psp2-h1-weight:      400;                        /* Figma: PSP2 Heading 1, weight 400 */
+  --type-psp2-h1-size:        45px;                       /* Figma: PSP & Trails 🛍️/Two Card/Type/Heading 1 Size = 45 */
+  --type-psp2-h1-lh:          54px;                       /* Figma: PSP & Trails 🛍️/Two Card/Type/Heading 1 Line Height = 54 */
+
+  /* PSP Two Card surface — H2 */
+  --type-psp2-h2-family:      var(--font-serif);          /* Figma: PSP & Trials/Two Card Layout/Heading 2, family "Adobe Garamond Pro" (Frame 2315) */
+  --type-psp2-h2-size:        36px;                       /* Figma: PSP2 H2 size 36 */
+  --type-psp2-h2-lh:          43px;                       /* Figma: PSP2 H2 lineHeight 43 */
+
+  /* PSP Two Card surface — H3 */
+  --type-psp2-h3-family:      var(--font-serif);          /* Figma: PSP & Trials/Two Card Layout/Heading 3, family "Adobe Garamond Pro" Semibold (Frame 2315) */
+  --type-psp2-h3-weight:      600;                        /* Figma: PSP2 H3 weight 600 */
+  --type-psp2-h3-size:        28px;                       /* Figma: PSP2 H3 size 28 */
+  --type-psp2-h3-lh:          42px;                       /* Figma: PSP2 H3 lineHeight 42 */
+
+  /* PSP Two Card surface — H4 */
+  --type-psp2-h4-family:      var(--font-serif);          /* Figma: PSP & Trials/Two Card Layout/Heading 4 (Frame 2315) */
+  --type-psp2-h4-weight:      600;                        /* Figma: PSP2 H4 weight 600 */
+  --type-psp2-h4-size:        24px;                       /* Figma: PSP & Trails 🛍️/Two Card/Type/Heading 4 Size = 24 */
+  --type-psp2-h4-lh:          1.2;                        /* Figma: PSP2 H4 lineHeight 1.2 */
+
+  /* PSP Two Card surface — H5 (rubric-style) */
+  --type-psp2-h5-family:      var(--font-mono);           /* Figma: PSP & Trials/Two Card Layout/Heading 5, family "Logic Monospace" (node 6535:85868) */
+  --type-psp2-h5-size:        18px;                       /* Figma: PSP & Trails 🛍️/Two Card/Type/Heading 5 Size = 18. Typography card text confirms "Size: 18px, 14px" (mobile). */
+  --type-psp2-h5-lh:          22px;                       /* Figma: typography card text says "Line Height: 22px, 17px" (node 6535:85868). The variable defs returned lineHeight: 100 — that is a percent encoding artifact, NOT 100px. Resolved value is 22px desktop / 17px mobile. */
+  --type-psp2-h5-transform:   uppercase;                  /* Figma: rendered uppercase ("uppercase" class on node 6535:85868) */
+
+  /* ─── Spacing ────────────────────────────────────────────── */
+  --space-8:    8px;          /* Figma: Form Field container gap (node 3471:70172, "gap-[8px]") */
+  --space-12:   12px;         /* Figma: button vertical padding (node 3463:69705, "py-[12px]") */
+  --space-16:   16px;         /* Figma: Form Field input padding (node 3471:70172, "p-[16px]"); Form Field error/active state layer padding */
+  --space-24:   24px;         /* Figma: button horizontal padding (node 3463:69705, "px-[24px]"); Typography Card gap (node 10083:89317) */
+  --space-4:    4px;          /* inherited from atlantic-design — Figma's responsive vertical spacing scale uses 4-multiples; smallest gap from --space-vertical-* below */
+  --space-32:   32px;         /* inherited from atlantic-design — no direct Figma token at this step */
+  --space-40:   40px;         /* Figma: PSP & Trails 🛍️/No Card/Layout/Vertical Spacing ↕️/Medium (from search results) */
+  --space-48:   48px;         /* inherited from atlantic-design */
+  --space-64:   64px;         /* Figma: PSP & Trails 🛍️/No Card/Layout/Vertical Spacing ↕️/Large (from search results) */
+
+  /* PSP responsive vertical gaps */
+  --space-vertical-xs:  16px; /* Figma: PSP & Trails 🛍️/No Card/Layout/Vertical Spacing ↕️/Extra Small (from search_design_system) */
+  --space-vertical-s:   24px; /* Figma: PSP & Trails 🛍️/No Card/Layout/Vertical Spacing ↕️/Small (from search_design_system) */
+  --space-vertical-m:   40px; /* Figma: PSP & Trails 🛍️/No Card/Layout/Vertical Spacing ↕️/Medium (from search_design_system) */
+  --space-vertical-l:   64px; /* Figma: PSP & Trails 🛍️/No Card/Layout/Vertical Spacing ↕️/Large (from search_design_system) */
+
+  /* ─── Layout / breakpoints ───────────────────────────────── */
+  /* v2.1 only had Desktop. v2.2 adds Tablet, Phone, Phone Small from the Breakpoints section's individual frames. */
+  --screen-width:              1440px;   /* Figma: Global ❖/General/Screen Width ↔️ = 1440 (variable, node 15796:314381) */
+  --screen-height:             1024px;   /* Figma: Global ❖/General/Screen Height ↕️ = 1024 (variable, node 15796:314381) */
+
+  --breakpoint-desktop-w:      1440px;   /* Figma: Breakpoints/Desktop frame width (node 7392:121397) */
+  --breakpoint-desktop-h:      1024px;   /* Figma: Breakpoints/Desktop frame height (node 7392:121397) */
+  --breakpoint-tablet-w:       832px;    /* Figma: Breakpoints/Tablet frame width (node 7392:215478) */
+  --breakpoint-tablet-h:       1200px;   /* Figma: Breakpoints/Tablet frame height (node 7392:215478) */
+  --breakpoint-phone-w:        376px;    /* Figma: Breakpoints/Phone frame width (node 7392:226776) */
+  --breakpoint-phone-h:        808px;    /* Figma: Breakpoints/Phone frame height (node 7392:226776) */
+  --breakpoint-phone-small-w:  320px;    /* Figma: Breakpoints/Phone Small frame width (node 7392:236676) */
+  --breakpoint-phone-small-h:  696px;    /* Figma: Breakpoints/Phone Small frame height (node 7392:236676) */
+  /* Note: these are CANVAS dimensions, not activation thresholds. For min-width media queries, derive the threshold ladder (typically @media (min-width: 833px) for desktop, (min-width: 377px) for tablet, etc.). */
+
+  /* ─── Radii ─────────────────────────────────────────────── */
+  --radius-0:  0;
+    /* inherited from atlantic-design — sharp corner rule */
+  --radius-4:  4px;
+    /* Figma: --buttons/button-corners (node 3463:69705); also Form Field "rounded-[4px]" (node 3471:70172) */
+
+  /* ─── Field dimensions ──────────────────────────────────── */
+  --field-height-default: 52px;   /* Figma: Form Field max-height 52 / min-height 52 (nodes 3471:70172 default, 3471:70151 active, 4153:93241 error). v2.0 had 48 — wrong. */
+  --field-padding:        16px;   /* Figma: Form Field "p-[16px]" (node 3471:70172) */
+  --field-border:         1px;    /* Figma: default + error state border width (nodes 3471:70172, 4153:93241) */
+  --field-border-active:  2px;    /* Figma: active state "border-2" (node 3471:70151) */
+  --field-error-glow-width: 3px;  /* Figma: error state shadow "0px 0px 0px 3px" (node 4153:93241) */
+
+  /* ─── Button dimensions ─────────────────────────────────── */
+  --button-padding-y:  12px;      /* Figma: "py-[12px]" (node 3463:69705) */
+  --button-padding-x:  24px;      /* Figma: "px-[24px]" (node 3463:69705) */
+  --button-radius:     4px;       /* Figma: --buttons/button-corners (node 3463:69705) */
+
+  /* ─── Borders & dividers ─────────────────────────────────── */
+  --border-card:       1px solid var(--color-card-outline);
+    /* inherited from atlantic-design — composed token, components reference --color-card-outline directly */
+  --border-field:      1px solid var(--color-field-outline);
+    /* Figma: Form Field default border (node 3471:70172) */
+  --border-field-active: 2px solid var(--color-field-outline-active);
+    /* Figma: Form Field active border (node 3471:70151) */
+  --border-field-error: 1px solid var(--color-field-error);
+    /* Figma: Form Field error border (node 4153:93241) */
+
+  /* ─── Shadows ───────────────────────────────────────────── */
+  --shadow-field-error: 0 0 0 3px var(--color-field-error-glow);
+    /* Figma: Form Field error state "shadow-[0px_0px_0px_3px_#fff4f3]" (node 4153:93241) */
+
+  /* ─── Focus styling ─────────────────────────────────────── */
+  /* No dedicated focus-ring token exists in this Figma file (re-searched v2.2).
+     Per-component focus is encoded as:
+       - Form Field Active: 2px solid #000 (already captured as --color-field-outline-active + --border-field-active, node 3471:70151)
+       - Button: NO focus variant in the variant matrix — only Default / Hover / Inactive
+     For keyboard-focus styling on buttons + non-field elements, the tokens below are inherited from atlantic-design. */
+  --focus-ring:        2px solid var(--color-system-blue);  /* inherited from atlantic-design — Figma exposes no focus-ring token; using accent blue at 2px */
+  --focus-ring-offset: 2px;                                 /* inherited from atlantic-design */
+
+  /* ─── Motion ────────────────────────────────────────────── */
+  --duration-fast:     120ms;
+    /* inherited from atlantic-design */
+  --duration-base:     200ms;
+    /* inherited from atlantic-design */
+  --easing:            ease-out;
+    /* inherited from atlantic-design */
+  --transition-color: color var(--duration-base) var(--easing),
+                      background-color var(--duration-base) var(--easing),
+                      border-color var(--duration-base) var(--easing),
+                      box-shadow var(--duration-fast) var(--easing);
+    /* inherited from atlantic-design — composed transition stack */
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Semantic class helpers — surface-scoped type ladders.
+   ───────────────────────────────────────────────────────────── */
+
+.type-button-label {
+  font-family: var(--type-button-family);
+  font-weight: var(--type-button-weight);
+  font-size:   var(--type-button-size);
+  line-height: var(--type-button-lh);
+}
+.type-utility-h1 {
+  font-family: var(--type-utility-h1-family);
+  font-weight: var(--type-utility-h1-weight);
+  font-size:   var(--type-utility-h1-size);
+  line-height: var(--type-utility-h1-lh);
+  color: var(--color-headers-black);
+}
+.type-utility-h2 {
+  font-family: var(--type-utility-h2-family);
+  font-weight: var(--type-utility-h2-weight);
+  font-size:   var(--type-utility-h2-size);
+  line-height: var(--type-utility-h2-lh);
+  color: var(--color-headers-black);
+}
+.type-utility-body {
+  font-family: var(--type-utility-body-graphik-family);
+  font-size:   var(--type-utility-body-graphik-size);
+  line-height: var(--type-utility-body-graphik-lh);
+  color: var(--color-atlantic-black);
+}
+.type-utility-body-serif {
+  font-family: var(--type-utility-body-garamond-family);
+  font-size:   var(--type-utility-body-garamond-size);
+  line-height: var(--type-utility-body-garamond-lh);
+  color: var(--color-atlantic-black);
+}
+.type-field-label {
+  font-family: var(--type-field-label-family);
+  font-size:   var(--type-field-label-size);
+  line-height: var(--type-field-label-lh);
+  color: var(--color-field-text-label);
+}
+.type-field-input {
+  font-family: var(--type-field-input-family);
+  font-size:   var(--type-field-input-size);
+  line-height: var(--type-field-input-lh);
+  color: var(--color-field-text-user);
+}
+.type-checkout-h1 {
+  font-family: var(--type-checkout-h1-family);
+  font-weight: var(--type-checkout-h1-weight);
+  font-size:   var(--type-checkout-h1-size);
+  line-height: var(--type-checkout-h1-lh);
+  color: var(--color-headers-black);
+}
+.type-psp2-h1 {
+  font-family: var(--type-psp2-h1-family);
+  font-weight: var(--type-psp2-h1-weight);
+  font-size:   var(--type-psp2-h1-size);
+  line-height: var(--type-psp2-h1-lh);
+  text-transform: uppercase;
+  color: var(--color-headers-black);
+}
+.type-psp2-h2 {
+  font-family: var(--type-psp2-h2-family);
+  font-size:   var(--type-psp2-h2-size);
+  line-height: var(--type-psp2-h2-lh);
+  color: var(--color-headers-black);
+}
+.type-psp2-h3 {
+  font-family: var(--type-psp2-h3-family);
+  font-weight: var(--type-psp2-h3-weight);
+  font-size:   var(--type-psp2-h3-size);
+  line-height: var(--type-psp2-h3-lh);
+  color: var(--color-headers-black);
+}
+.type-psp2-h4 {
+  font-family: var(--type-psp2-h4-family);
+  font-weight: var(--type-psp2-h4-weight);
+  font-size:   var(--type-psp2-h4-size);
+  line-height: var(--type-psp2-h4-lh);
+  color: var(--color-headers-black);
+}
+.type-psp2-h5 {
+  font-family: var(--type-psp2-h5-family);
+  font-size:   var(--type-psp2-h5-size);
+  line-height: var(--type-psp2-h5-lh);
+  text-transform: var(--type-psp2-h5-transform);
+  color: var(--color-red);
+}
+.type-psp3-h1 {
+  font-family: var(--type-psp3-h1-family);
+  font-size:   var(--type-psp3-h1-size);
+  line-height: var(--type-psp3-h1-lh);
+  color: var(--color-headers-black);
+}
+.type-psp3-h2 {
+  font-family: var(--type-psp3-h2-family);
+  font-size:   var(--type-psp3-h2-size);
+  line-height: var(--type-psp3-h2-lh);
+  text-transform: var(--type-psp3-h2-transform);
+  color: var(--color-headers-black);
+}
+.type-psp3-h3 {
+  font-family: var(--type-psp3-h3-family);
+  font-size:   var(--type-psp3-h3-size);
+  line-height: var(--type-psp3-h3-lh);
+  color: var(--color-headers-black);
+}
+.type-psp3-body {
+  font-family: var(--type-psp3-body-family);
+  font-size:   var(--type-psp3-body-size);
+  line-height: var(--type-psp3-body-lh);
+  color: var(--color-atlantic-black);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Element baselines
+   ───────────────────────────────────────────────────────────── */
+
+html, body {
+  background: var(--color-page-bg);
+  color: var(--color-atlantic-black);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: var(--transition-color);
+}
+a:hover { color: var(--color-link-hover); }
