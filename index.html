@@ -37,13 +37,13 @@
   }
   .a-nav a { font-family: var(--font-sans); font-weight: 600; font-size: 14px; color: var(--color-headers-black); text-decoration: none; }
   .a-nav .nav-r { text-align: right; }
-  .a-nav .wordmark { justify-self: center; font-family: var(--font-serif); font-style: italic; font-size: 24px; line-height: 1; color: var(--color-headers-black); }
+  .a-nav .wordmark { justify-self: center; height: 22px; width: auto; display: block; }
 
   /* ── Trial body ──────────────────────────────────────────── */
-  .trial { position: relative; padding: 64px 32px 56px; overflow: hidden; }
+  .trial { position: relative; padding: 64px 32px 56px; overflow: hidden; background: var(--color-page-bg); }
   .is-mobile .trial { padding: 40px 22px 44px; }
   .trial-main { position: relative; z-index: 1; margin: 0 auto; }
-  .trial-main.layout-radio { max-width: 442px; }
+  .trial-main.layout-radio { max-width: 700px; }
   .trial-main.layout-cards { max-width: 760px; }
   .is-mobile .trial-main { max-width: 100% !important; }
 
@@ -51,32 +51,32 @@
   #heroLayer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
   .is-mobile #heroLayer { display: none; }
   .hero-img { position: absolute; }
-  .hero-left { left: -78px; top: 120px; width: 244px; transform: rotate(-11deg); box-shadow: 2px 8px 22px rgba(0,0,0,0.20); border-radius: 1px; }
-  .hero-right { right: -64px; top: 132px; width: 340px; transform: rotate(9deg); }
+  .hero-left { left: -118px; top: 150px; width: 344px; transform: rotate(-19deg); box-shadow: 4px 10px 28px rgba(0,0,0,0.22); border-radius: 1px; }
+  .hero-right { right: -104px; top: 150px; width: 424px; transform: rotate(22deg); }
 
   .badge { display: inline-block; font-family: var(--font-mono); font-weight: 500; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-white); background: #000; padding: 6px 14px; border-radius: 999px; margin-bottom: 22px; }
   .center { text-align: center; }
 
   h1.headline {
     font-family: 'AtlanticCondensedLight', var(--font-display); font-weight: 300;
-    font-size: 58px; line-height: 1.04; color: var(--color-headers-black);
-    margin: 0 0 18px; text-align: center;
+    font-size: 78px; line-height: 1.02; color: var(--color-headers-black);
+    margin: 0 0 20px; text-align: center;
   }
   h1.headline em { font-style: italic; }
-  .is-mobile h1.headline { font-size: 42px; }
+  .is-mobile h1.headline { font-size: 44px; }
 
-  .dek { font-family: var(--font-serif); font-weight: 400; font-size: 21px; line-height: 1.45; color: var(--color-atlantic-black); text-align: center; margin: 0 auto 34px; max-width: 30ch; }
+  .dek { font-family: var(--font-serif); font-weight: 400; font-size: 24px; line-height: 1.45; color: var(--color-atlantic-black); text-align: center; margin: 0 auto 36px; max-width: 34ch; }
 
   /* ── Radio plan cards (Figma "Two Card PSP" radio style) ─── */
-  .fcards { display: flex; flex-direction: column; gap: 16px; margin: 0 0 22px; }
+  .fcards { display: flex; flex-direction: column; gap: 8px; margin: 0 auto 22px; max-width: 442px; }
   .fcard { border: 1px solid #000; border-radius: 2px; background: var(--color-white); padding: 22px 22px 24px; cursor: pointer; transition: box-shadow 150ms ease-out; }
   .fcard[aria-checked="true"] { box-shadow: inset 0 0 0 1px #000; }
   .fcard-top { display: grid; grid-template-columns: 20px 1fr auto; gap: 14px; align-items: center; }
   .fradio { width: 20px; height: 20px; border-radius: 50%; border: 1px solid #000; position: relative; }
   .fcard[aria-checked="true"] .fradio::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: #000; }
-  .fcard-name { font-family: var(--font-serif); font-size: 25px; line-height: 1.1; color: var(--color-headers-black); }
-  .fcard-price { font-family: var(--font-serif); font-size: 22px; color: var(--color-headers-black); white-space: nowrap; }
-  .fcard-desc { font-family: var(--font-serif); font-size: 19px; line-height: 1.4; color: var(--color-headers-black); margin: 14px 0 0; }
+  .fcard-name { font-family: var(--font-serif); font-size: 26px; line-height: 1.1; color: var(--color-headers-black); }
+  .fcard-price { font-family: var(--font-serif); font-size: 24px; color: var(--color-headers-black); white-space: nowrap; }
+  .fcard-desc { font-family: var(--font-serif); font-size: 20px; line-height: 1.4; color: var(--color-headers-black); margin: 14px 0 0; }
   .fcard-desc em { font-style: italic; }
 
   /* ── Two-column select cards (value-led / cards layout) ──── */
@@ -84,41 +84,68 @@
   .is-mobile .selcards { grid-template-columns: 1fr; }
   .selcard { border: 1px solid #000; border-radius: 2px; padding: 26px 22px; display: flex; flex-direction: column; gap: 12px; background: var(--color-white); }
   .selcard .pname { font-family: var(--font-serif); font-size: 26px; line-height: 1.1; color: var(--color-headers-black); }
-  .selcard .pprice { font-family: var(--font-serif); font-size: 22px; color: var(--color-headers-black); }
-  .selcard .pdesc { font-family: var(--font-serif); font-size: 18px; line-height: 1.4; color: var(--color-headers-black); flex: 1; }
+  .selcard .pprice { font-family: var(--font-serif); font-size: 24px; color: var(--color-headers-black); }
+  .selcard .pdesc { font-family: var(--font-serif); font-size: 20px; line-height: 1.4; color: var(--color-headers-black); flex: 1; }
   .selcard .pdesc em { font-style: italic; }
 
   /* ── Buttons ─────────────────────────────────────────────── */
   .btn { display: flex; align-items: center; justify-content: center; width: 100%; height: 48px; padding: 0 24px; border-radius: 4px; border: 1px solid transparent; font-family: var(--font-mono); cursor: pointer; transition: var(--transition-color); }
-  .btn--cc { background: var(--color-red); color: #fff; font-weight: 700; font-size: 16px; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; }
+  .btn--cc { background: var(--color-red); color: #fff; font-weight: 700; font-size: 18px; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; }
   .btn--cc:hover { background: var(--color-red-dark); }
   .btn--black { background: #000; color: #fff; height: 44px; font-weight: 500; font-size: 15px; }
   .btn--black:hover { background: var(--color-warm-gray-dark); }
-  .btn--ccout { background: var(--color-red-bg); color: var(--color-red); border-color: var(--color-red); font-weight: 700; font-size: 16px; text-transform: uppercase; letter-spacing: 0.02em; }
+  .btn--ccout { background: var(--color-red-bg); color: var(--color-red); border-color: var(--color-red); font-weight: 700; font-size: 18px; text-transform: uppercase; letter-spacing: 0.02em; }
   .btn--ccout:hover { background: var(--color-red-dark); border-color: var(--color-red-dark); color: #fff; }
-  .pay-stack { display: flex; flex-direction: column; gap: 10px; }
+  .pay-stack { display: flex; flex-direction: column; gap: 8px; max-width: 442px; margin: 0 auto; }
   .paylogo { font-family: var(--font-sans); font-weight: 700; font-style: italic; font-size: 17px; }
+  .pay-logo { height: 19px; width: auto; display: block; }
+  .pay-logo--apple { height: 22px; }
 
   .fineprint { font-family: var(--font-sans); font-size: 12px; line-height: 1.5; color: var(--color-warm-gray-mid); margin: 22px auto 0; max-width: 400px; text-align: center; }
+
+  /* ── Value teaser (archive hook pulled up to the box) ────── */
+  .value-teaser { font-family: var(--font-serif); font-size: 16px; line-height: 1.5; color: var(--color-atlantic-black); text-align: center; margin: 0 auto 28px; max-width: 40ch; opacity: 0.9; }
+  .value-teaser em { font-style: italic; }
+
+  /* ── Best-value tag on the upsell plan ───────────────────── */
+  .fcard, .selcard { position: relative; }
+  .best-tag { position: absolute; top: -10px; right: 18px; font-family: var(--font-mono); font-weight: 700; font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase; color: #fff; background: var(--color-red); padding: 4px 10px; border-radius: 999px; }
+  .fcard.is-best, .selcard.is-best { border-color: var(--color-red); }
+
+  /* ── Offer-terms: clear & conspicuous renewal disclosure ─── */
+  .offer-terms { font-family: var(--font-serif); font-size: 17px; line-height: 1.45; color: var(--color-headers-black); text-align: center; margin: 0 auto 18px; max-width: 442px; padding: 14px 18px; background: var(--color-warm-white); border: 1px solid var(--color-warm-gray-2); border-radius: 4px; }
+  .offer-terms strong { font-weight: 600; }
+  .offer-terms .ot-cancel { white-space: nowrap; font-weight: 600; }
+
+  /* ── Express-pay divider ─────────────────────────────────── */
+  .pay-or { display: flex; align-items: center; gap: 12px; margin: 4px 0; color: var(--color-warm-gray-mid); }
+  .pay-or::before, .pay-or::after { content: ""; flex: 1; height: 1px; background: var(--color-warm-gray-2); }
+  .pay-or span { font-family: var(--font-sans); font-size: 12px; letter-spacing: 0.02em; }
+
+  /* ── Demoted "skip the trial" link (below the FAQ) ───────── */
+  .skip-quiet { background: var(--color-warm-white); border-top: 1px solid var(--color-warm-gray-2); padding: 28px 32px; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; text-align: center; }
+  .skip-quiet-text { font-family: var(--font-sans); font-size: 14px; color: var(--color-warm-gray-mid); }
+  .skip-link { background: none; border: none; cursor: pointer; padding: 0; font-family: var(--font-sans); font-size: 14px; font-weight: 600; color: var(--color-headers-black); text-decoration: underline; text-underline-offset: 3px; }
+  .skip-link:hover { color: var(--color-red); }
 
   /* ── What's included ─────────────────────────────────────── */
   .section { background: var(--color-white); border-top: 1px solid var(--color-warm-gray-2); margin-top: 56px; padding: 56px 32px 8px; }
   .is-mobile .section { padding: 44px 22px 8px; }
-  .section-h { font-family: var(--font-display); font-weight: 400; font-size: 40px; line-height: 1.1; letter-spacing: 0.01em; text-transform: uppercase; color: var(--color-headers-black); text-align: center; margin: 0 0 20px; }
-  .is-mobile .section-h { font-size: 30px; }
-  .section-sub { font-family: var(--font-serif); font-size: 21px; line-height: 1.4; color: var(--color-headers-black); text-align: center; margin: 0 auto 32px; max-width: 36ch; }
+  .section-h { font-family: var(--font-display); font-weight: 400; font-size: 45px; line-height: 1.1; letter-spacing: 0.01em; text-transform: uppercase; color: var(--color-headers-black); text-align: center; margin: 0 0 20px; }
+  .is-mobile .section-h { font-size: 32px; }
+  .section-sub { font-family: var(--font-serif); font-size: 24px; line-height: 1.4; color: var(--color-headers-black); text-align: center; margin: 0 auto 32px; max-width: 40ch; }
   .divider-rule { width: 130px; height: 1px; background: #000; margin: 0 auto 32px; }
 
   .inc-toggle { display: flex; max-width: 420px; margin: 0 auto 40px; background: var(--color-warm-gray-2); border: 1px solid #000; border-radius: 8px; padding: 4px; gap: 4px; }
-  .inc-tab { flex: 1; text-align: center; padding: 13px 8px; font-family: var(--font-mono); font-weight: 500; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; background: transparent; color: var(--color-headers-black); cursor: pointer; border: none; border-radius: 4px; }
+  .inc-tab { flex: 1; text-align: center; padding: 13px 8px; font-family: var(--font-mono); font-weight: 500; font-size: 16px; letter-spacing: 0.04em; text-transform: uppercase; background: transparent; color: var(--color-headers-black); cursor: pointer; border: none; border-radius: 4px; }
   .inc-tab[aria-selected="true"] { background: var(--color-warm-white); }
 
   .inc-rows { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px; padding-bottom: 8px; }
   .inc-row { display: grid; grid-template-columns: 1fr 288px; gap: 28px; align-items: center; }
   .is-mobile .inc-row { grid-template-columns: 1fr; gap: 18px; }
-  .inc-row h4 { font-family: var(--font-serif); font-size: 30px; line-height: 1.15; color: var(--color-headers-black); margin: 0 0 8px; }
+  .inc-row h4 { font-family: var(--font-serif); font-size: 32px; line-height: 1.15; color: var(--color-headers-black); margin: 0 0 8px; }
   .inc-row h4 em { font-style: italic; }
-  .inc-row p { font-family: var(--font-serif); font-size: 19px; line-height: 1.5; color: var(--color-headers-black); margin: 0; }
+  .inc-row p { font-family: var(--font-serif); font-size: 20px; line-height: 1.5; color: var(--color-headers-black); margin: 0; }
   .inc-row p em { font-style: italic; }
   .inc-art { height: 192px; display: flex; align-items: center; justify-content: center; }
   .inc-art img { max-height: 192px; max-width: 100%; object-fit: contain; }
@@ -149,7 +176,7 @@
   .faq-row.open .faq-a { display: block; }
 
   /* ── Footer ──────────────────────────────────────────────── */
-  .a-foot { border-top: 1px solid var(--color-warm-gray-2); background: var(--color-warm-white); padding: 48px 48px; display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap; }
+  .a-foot { position: relative; border-top: 1px solid var(--color-warm-gray-2); background: var(--color-warm-white); padding: 48px 48px; display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap; }
   .a-foot .links { display: flex; flex-direction: column; gap: 18px; }
   .a-foot .links .row1 { display: flex; gap: 28px; flex-wrap: wrap; }
   .a-foot .links .row1 a { font-family: var(--font-sans); font-size: 14px; color: var(--color-headers-black); text-decoration: none; }
@@ -158,7 +185,9 @@
   .a-foot .brand { display: flex; flex-direction: column; align-items: center; gap: 14px; }
   .a-foot .brand .glyph { color: var(--color-headers-black); }
   .a-foot .brand .glyph svg { height: 52px; }
-  .a-foot .brand .wm { font-family: var(--font-serif); font-style: italic; font-size: 20px; color: var(--color-headers-black); }
+  .a-foot .brand .wm { height: 20px; width: auto; display: block; }
+  .help-pill { position: absolute; right: 24px; bottom: 24px; display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 18px; background: #000; color: #fff; border: none; border-radius: 999px; font-family: var(--font-sans); font-weight: 700; font-size: 14px; cursor: pointer; }
+  .help-pill:hover { background: var(--color-warm-gray-dark); }
 
   /* ════ CONTROL PANEL ═════════════════════════════════════ */
   .panel { background: #16140f; color: #e9e7e2; font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; padding: 22px 20px 40px; overflow-y: auto; max-height: 100vh; border-left: 1px solid #000; }
@@ -184,6 +213,21 @@
   .readout .cell { margin-top: 12px; padding-top: 12px; border-top: 1px solid #2a261e; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: #e9e7e2; word-break: break-all; }
   .note { font-size: 11px; line-height: 1.5; color: #7d776c; margin-top: 16px; }
   .note b { color: #c9b88a; font-weight: 600; }
+
+  /* ── Experiment variant list ─────────────────────────────── */
+  .exp-list { display: flex; flex-direction: column; gap: 6px; }
+  .exp-btn { text-align: left; padding: 10px 12px; border: 1px solid #3a352b; border-radius: 6px; background: #221f18; color: #cfc9bd; font-size: 12.5px; font-weight: 500; cursor: pointer; transition: background 120ms, border-color 120ms, color 120ms; font-family: inherit; }
+  .exp-btn:hover { background: #2e2a20; color: #fff; }
+  .exp-btn.is-active { background: #f2efe8; color: #16140f; font-weight: 600; border-color: #f2efe8; }
+
+  /* ── Primary-metric + guardrail readout ──────────────────── */
+  .readout .metric { color: #8fd3a3; font-size: 13px; font-weight: 700; }
+  .readout .metric .metric-sub { display: block; color: #7d776c; font-size: 11px; font-weight: 400; margin-top: 2px; }
+  .guardrail { margin-top: 12px; padding-top: 12px; border-top: 1px solid #2a261e; font-size: 11px; line-height: 1.5; color: #b8b1a4; }
+  .guardrail b { color: #d8a14a; font-weight: 600; }
+  .cleanliness { margin-top: 12px; padding-top: 12px; border-top: 1px solid #2a261e; font-size: 11.5px; line-height: 1.5; }
+  .cleanliness.ok { color: #8fd3a3; }
+  .cleanliness.warn { color: #e6a15a; }
 
   /* ── Full-size preview mode ──────────────────────────────── */
   .mode-btn { display: block; width: 100%; margin: 0 0 18px; padding: 11px 14px; background: #221f18; color: #f2efe8; border: 1px solid #3a352b; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 120ms; font-family: inherit; }
@@ -213,7 +257,7 @@
   <div class="device" id="device">
     <nav class="a-nav">
       <a href="#">Home</a>
-      <span class="wordmark">The Atlantic</span>
+      <img class="wordmark" src="assets/figma/wordmark.svg" alt="The Atlantic">
       <a class="nav-r" href="#">Sign out</a>
     </nav>
     <div class="trial">
@@ -232,8 +276,9 @@
       </div>
       <div class="brand">
         <span class="glyph" id="footGlyph"></span>
-        <span class="wm">The Atlantic</span>
+        <img class="wm" src="assets/figma/wordmark.svg" alt="The Atlantic">
       </div>
+      <button class="help-pill"><span aria-hidden="true">?</span>&nbsp;Help</button>
     </footer>
   </div>
 </div>
@@ -265,10 +310,23 @@
 
   <div class="divider-line"></div>
 
+  <div class="grp">
+    <label>Experiment · one variable per cell</label>
+    <div class="exp-list" id="expList"></div>
+  </div>
+
+  <div class="readout">
+    <div class="lab">Primary metric</div>
+    <code class="metric">trial → paid conversion
+<span class="metric-sub">(90-day retained revenue / visitor)</span></code>
+    <div class="guardrail">Guardrail, not goal: trial <b>starts</b>. Free / $1 + hidden renewal inflate starts and quietly tank paid conversion.</div>
+  </div>
+
   <div class="readout">
     <div class="lab">Active config</div>
     <code id="configCode"></code>
     <div class="cell" id="cellName"></div>
+    <div class="cleanliness" id="cleanliness"></div>
   </div>
   <p class="note"><b>CTA is Atlantic Red</b> to match the Figma — note this breaks the accounts design-system rule (System blue carries action). Flag for design before ship.</p>
 </aside>
@@ -285,14 +343,31 @@
 const GLYPH = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 268" fill="currentColor"><path d="M 96.613 0.389 C 92.12 4.874 85.754 8.985 81.26 10.481 C 79.763 10.854 79.388 11.228 79.013 12.722 L 25.464 237.726 C 21.345 255.667 16.102 259.031 1.872 260.152 C 0.749 260.152 0 260.899 0 262.02 L 0 266.132 C 0 267.253 0.749 268 1.872 268 L 53.174 268 C 54.298 268 55.048 267.253 55.048 266.132 L 55.048 262.02 C 55.048 260.899 54.298 260.152 53.174 260.152 C 34.077 260.152 32.204 254.545 35.949 238.848 L 44.936 200.349 C 45.311 199.229 46.06 198.481 47.183 198.481 L 100.732 198.481 C 101.856 198.481 102.603 199.229 102.979 200.349 L 113.091 246.696 C 115.338 256.788 111.591 259.031 98.86 260.152 C 97.737 260.152 96.988 260.899 96.988 262.02 L 96.988 266.132 C 96.988 267.253 97.737 268 98.86 268 L 174.128 268 C 175.253 268 176 267.253 176 266.132 L 176 262.02 C 176 260.899 175.253 260.152 174.128 260.152 C 162.521 259.031 157.652 257.161 155.405 246.696 L 98.86 1.136 C 98.486 0.015 97.362 -0.358 96.613 0.389 L 96.613 0.389 Z M 49.056 190.259 C 47.932 190.259 47.559 189.511 47.559 188.39 L 73.771 76.636 C 74.146 74.767 75.644 74.767 76.018 76.636 L 100.358 188.39 C 100.358 189.511 99.984 190.259 98.861 190.259 L 49.056 190.259 Z"/></svg>`;
 const IMG = { heroLeft:'assets/figma/hero-left.png', phone:'assets/figma/incl-app.png', audio:'assets/figma/incl-audio.png', cover1:'assets/figma/cover1.png', cover2:'assets/figma/cover2.png', cover3:'assets/figma/cover3.png' };
 
-const config = { headline:"offer", length:"week", price:"1", layout:"radio", payment:"inline", hero:true, badge:false, included:true, skip:true, faq:true, device:"desktop" };
+const config = { headline:"offer", length:"week", price:"1", layout:"radio", payment:"inline", hero:true, badge:true, included:true, skip:true, faq:true, device:"desktop" };
 let selectedPlan = "digital";
-let includedTab = "digital";
 let openFaq = -1;
+
+/* ── Experiment design: one variable per cell ─────────────── */
+/* Control config. Each variant flips EXACTLY ONE knob off this. */
+const BASELINE = { headline:"offer", length:"week", price:"1", layout:"radio", payment:"inline", hero:true, badge:true, included:true, skip:true, faq:true, device:"desktop" };
+const VARIANTS = [
+  { id:"control", label:"Control · baseline",        diff:{} },
+  { id:"v1",      label:"V1 · Value-led headline",   diff:{ headline:"value" } },
+  { id:"v2",      label:"V2 · Free trial",           diff:{ price:"free" } },
+  { id:"v3",      label:"V3 · Select cards",         diff:{ layout:"cards" } },
+  { id:"v4",      label:"V4 · Routed checkout",      diff:{ payment:"checkout" } },
+];
+/* keys that count as test variables (device is preview-only, excluded) */
+const EXP_KEYS = ["headline","length","price","layout","payment","hero","badge","included","skip","faq"];
+function diffKeys() { return EXP_KEYS.filter(k => config[k] !== BASELINE[k]); }
+function applyVariant(id) {
+  const v = VARIANTS.find(x => x.id === id);
+  Object.assign(config, BASELINE, v.diff, { device: config.device });
+}
 
 const PLANS = [
   { id:"digital", name:"Digital", price:"$79.99/year", desc:"Unlimited access on any device, <em>The Atlantic</em> app, narrated articles, games, and more" },
-  { id:"print", name:"Print & Digital", price:"$89.99/year", desc:"All the benefits of a digital subscription, along with 12 issues of the print magazine and a free tote" },
+  { id:"print", name:"Print & Digital", price:"$89.99/year", best:true, desc:"All the benefits of a digital subscription, along with 12 issues of the print magazine and a free tote" },
 ];
 
 const FEATURES = {
@@ -321,6 +396,16 @@ function lengthWord() { return config.length === "week" ? "week" : "month"; }
 function durationText() { return config.length === "week" ? "7-day" : "30-day"; }
 function priceWord() { return config.price === "free" ? "free" : "$1"; }
 function badgeText() { const dur = config.length === "week" ? "THE FIRST WEEK" : "30 DAYS"; return config.price === "free" ? `FREE FOR ${dur}` : `$1 FOR ${dur}`; }
+function planById(id) { return PLANS.find(p => p.id === id); }
+/* CTA sells the action, not the payment method */
+function ctaText() { return config.price === "free" ? "Start your free trial" : "Start your $1 trial"; }
+/* Clear-and-conspicuous renewal disclosure, tied to the SELECTED plan */
+function offerTermsHTML() {
+  const renew = planById(selectedPlan).price;        // e.g. $79.99/year
+  const span = config.length === "week" ? "7 days" : "30 days";
+  const today = config.price === "free" ? "free" : "$1";
+  return `<p class="offer-terms">You pay <strong>${today} today</strong> for your first ${span}, then <strong>${renew}</strong> when your trial ends. <span class="ot-cancel">Cancel anytime.</span></p>`;
+}
 
 /* ── renderers ────────────────────────────────────────────── */
 function heroHTML() {
@@ -330,7 +415,8 @@ function heroHTML() {
 }
 function radioCardsHTML() {
   return `<div class="fcards">` + PLANS.map(p => `
-    <div class="fcard" role="radio" aria-checked="${selectedPlan === p.id}" tabindex="0" data-plan="${p.id}">
+    <div class="fcard${p.best ? " is-best" : ""}" role="radio" aria-checked="${selectedPlan === p.id}" tabindex="0" data-plan="${p.id}">
+      ${p.best ? `<span class="best-tag">Best value</span>` : ""}
       <div class="fcard-top">
         <span class="fradio"></span>
         <span class="fcard-name">${p.name}</span>
@@ -341,44 +427,47 @@ function radioCardsHTML() {
 }
 function selectCardsHTML() {
   return `<div class="selcards">` + PLANS.map(p => `
-    <div class="selcard" aria-checked="${selectedPlan === p.id}" data-plan="${p.id}">
+    <div class="selcard${p.best ? " is-best" : ""}" aria-checked="${selectedPlan === p.id}" data-plan="${p.id}">
+      ${p.best ? `<span class="best-tag">Best value</span>` : ""}
       <div class="pname">${p.name}</div>
       <div class="pprice">${p.price}</div>
       <div class="pdesc">${p.desc}</div>
-      <button class="btn ${selectedPlan === p.id ? "btn--cc" : "btn--ccout"}" data-plan="${p.id}">SELECT</button>
+      <button class="btn ${selectedPlan === p.id ? "btn--cc" : "btn--ccout"}" data-plan="${p.id}">${selectedPlan === p.id ? ctaText() : "Select"}</button>
     </div>`).join("") + `</div>`;
 }
 function payHTML() {
   if (config.layout === "cards") return "";
   if (config.payment === "inline") {
     return `<div class="pay-stack">
-      <button class="btn btn--cc">CREDIT CARD</button>
-      <button class="btn btn--black"><span class="paylogo">PayPal</span></button>
-      <button class="btn btn--black">&#63743;&nbsp;Pay</button>
+      <button class="btn btn--cc">${ctaText()}</button>
+      <div class="pay-or"><span>or check out with</span></div>
+      <button class="btn btn--black" aria-label="PayPal"><img class="pay-logo" src="assets/figma/paypal-fill.svg" alt="PayPal"></button>
+      <button class="btn btn--black" aria-label="Apple Pay"><img class="pay-logo pay-logo--apple" src="assets/figma/apple-pay.svg" alt="Apple Pay"></button>
     </div>`;
   }
-  return `<button class="btn btn--cc">CONTINUE TO PAYMENT</button>`;
+  return `<button class="btn btn--cc">${ctaText()}</button>`;
 }
 function includedHTML() {
   if (!config.included) return "";
-  const rows = FEATURES[includedTab].map(f => `
+  // Tabs are bound to the selected plan — one source of truth, no drift.
+  const rows = FEATURES[selectedPlan].map(f => `
     <div class="inc-row"><div><h4>${f.h}</h4><p>${f.p}</p></div>${f.art}</div>`).join("");
   return `<section class="section">
     <h2 class="section-h">What's included?</h2>
-    <p class="section-sub">Every plan comes with unlimited access to our daily journalism. Here's what else you'll get:</p>
+    <p class="section-sub">You're viewing the <strong>${planById(selectedPlan).name}</strong> plan. Every plan comes with unlimited access to our daily journalism — here's what else you'll get:</p>
     <div class="inc-toggle">
-      <button class="inc-tab" role="tab" aria-selected="${includedTab === "digital"}" data-tab="digital">Digital</button>
-      <button class="inc-tab" role="tab" aria-selected="${includedTab === "print"}" data-tab="print">Print &amp; Digital</button>
+      <button class="inc-tab" role="tab" aria-selected="${selectedPlan === "digital"}" data-plan="digital">Digital</button>
+      <button class="inc-tab" role="tab" aria-selected="${selectedPlan === "print"}" data-plan="print">Print &amp; Digital</button>
     </div>
     <div class="inc-rows">${rows}</div>
   </section>`;
 }
 function skipHTML() {
   if (!config.skip) return "";
-  return `<section class="skip">
-    <p class="skip-rubric">Skip the Trial</p>
-    <p class="skip-quote">Gift subscriptions. An academic subscription for students and educators. A Premium plan for our most generous supporters. Explore all of The Atlantic's subscription options today.</p>
-    <button class="skip-btn">See All Plans</button>
+  // Demoted: a quiet footer-level link, below the FAQ — not a mid-funnel exit ramp.
+  return `<section class="skip-quiet">
+    <span class="skip-quiet-text">Looking for a gift, student, or Premium plan?</span>
+    <button class="skip-link">See all subscription options &rarr;</button>
   </section>`;
 }
 function faqHTML() {
@@ -406,20 +495,39 @@ function render() {
 
   const headline = config.headline === "offer"
     ? `<h1 class="headline">Try one ${lengthWord()} of <em>The Atlantic</em> for ${priceWord()}.</h1>
-       <p class="dek">Your ${durationText()} trial features all the benefits of a regular subscription. Once your trial ends, your subscription will begin.</p>`
+       <p class="dek">Your ${durationText()} trial features all the benefits of a regular subscription.</p>`
     : `<h1 class="headline">Journalism that explains America and the world.</h1>`;
 
+  // Pull one seductive benefit up next to the buy box (the 1857 archive).
+  const valueTeaser = `<p class="value-teaser">Every plan unlocks <em>The Atlantic</em>'s complete archive — every issue since 1857, from Hemingway's first story to Ta-Nehisi Coates on reparations.</p>`;
+
   const planBlock = config.layout === "radio" ? radioCardsHTML() : selectCardsHTML();
+  // Disclosure shows in every layout; cards carry their own CTA button, radio/checkout add the pay stack.
+  const actionBlock = offerTermsHTML() + payHTML();
 
   main.innerHTML =
     (config.badge ? `<div class="center"><span class="badge">${badgeText()}</span></div>` : "") +
-    headline + planBlock + payHTML() +
+    headline + valueTeaser + planBlock + actionBlock +
     `<p class="fineprint">Tax may apply. Trial limited to one per person. For Print &amp; Digital subscriptions mailed outside of the US, add international shipping (calculated at checkout).</p>`;
 
-  document.getElementById("sectionsLayer").innerHTML = includedHTML() + skipHTML() + faqHTML();
+  document.getElementById("sectionsLayer").innerHTML = includedHTML() + faqHTML() + skipHTML();
 
   wireStageEvents();
   renderReadout();
+}
+
+function renderExpList() {
+  const diffs = diffKeys();
+  // The active variant is the one whose single diff matches the current state exactly.
+  const active = VARIANTS.find(v => {
+    const dk = Object.keys(v.diff);
+    return diffs.length === dk.length && dk.every(k => config[k] === v.diff[k]);
+  });
+  document.getElementById("expList").innerHTML = VARIANTS.map(v =>
+    `<button class="exp-btn${active && active.id === v.id ? " is-active" : ""}" data-variant="${v.id}">${v.label}</button>`
+  ).join("");
+  document.querySelectorAll("[data-variant]").forEach(b =>
+    b.addEventListener("click", () => { applyVariant(b.getAttribute("data-variant")); syncPanel(); render(); }));
 }
 
 function renderReadout() {
@@ -433,12 +541,28 @@ path     : ${c.payment}
 sections : ${[c.hero&&"hero",c.badge&&"badge",c.included&&"incl",c.skip&&"skip",c.faq&&"faq"].filter(Boolean).join(" ")||"none"}`;
   document.getElementById("cellName").textContent =
     `trial_${c.length}_${c.price==="free"?"free":"1usd"}_${c.headline==="offer"?"offr":"valu"}_${c.layout}_${c.payment==="inline"?"3pp":"chkt"}`;
+
+  // Test-cleanliness guardrail: how many variables differ from the control?
+  const diffs = diffKeys();
+  const el = document.getElementById("cleanliness");
+  if (diffs.length === 0) {
+    el.className = "cleanliness ok";
+    el.textContent = "✓ Control (baseline) — no variables changed.";
+  } else if (diffs.length === 1) {
+    el.className = "cleanliness ok";
+    el.textContent = `✓ Clean cell — 1 variable vs control (${diffs[0]}). Lift is attributable.`;
+  } else {
+    el.className = "cleanliness warn";
+    el.textContent = `⚠ Confounded — ${diffs.length} variables changed vs control (${diffs.join(", ")}). You can't attribute the lift. Test one at a time.`;
+  }
+
+  renderExpList();
 }
 
 /* ── events ───────────────────────────────────────────────── */
 function wireStageEvents() {
+  // Plan cards AND the "What's included" tabs both write to selectedPlan — single source of truth.
   document.querySelectorAll("[data-plan]").forEach(el => el.addEventListener("click", () => { selectedPlan = el.getAttribute("data-plan"); render(); }));
-  document.querySelectorAll("[data-tab]").forEach(el => el.addEventListener("click", () => { includedTab = el.getAttribute("data-tab"); render(); }));
   document.querySelectorAll("[data-faq]").forEach(el => el.addEventListener("click", () => { const i = +el.getAttribute("data-faq"); openFaq = openFaq === i ? -1 : i; render(); }));
 }
 document.querySelectorAll(".seg").forEach(seg => {
