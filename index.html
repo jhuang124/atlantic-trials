@@ -40,7 +40,7 @@
   .a-nav .wordmark { justify-self: center; width: 142px; height: 22px; display: block; }
 
   /* ── Trial body ──────────────────────────────────────────── */
-  .trial { position: relative; padding: 64px 32px 56px; overflow: hidden; background: var(--color-page-bg); }
+  .trial { position: relative; padding: 44px 32px 44px; overflow: hidden; background: var(--color-page-bg); }
   .is-mobile .trial { padding: 40px 22px 44px; }
   .trial-main { position: relative; z-index: 1; margin: 0 auto; }
   .trial-main.layout-radio { max-width: 700px; }
@@ -59,24 +59,24 @@
 
   h1.headline {
     font-family: 'AtlanticCondensedLight', var(--font-display); font-weight: 300;
-    font-size: 78px; line-height: 1.02; color: var(--color-headers-black);
-    margin: 0 0 20px; text-align: center;
+    font-size: 60px; line-height: 1.03; color: var(--color-headers-black);
+    margin: 0 0 12px; text-align: center;
   }
   h1.headline em { font-style: italic; }
-  .is-mobile h1.headline { font-size: 44px; }
+  .is-mobile h1.headline { font-size: 42px; }
 
-  .dek { font-family: var(--font-serif); font-weight: 400; font-size: 24px; line-height: 1.45; color: var(--color-atlantic-black); text-align: center; margin: 0 auto 36px; max-width: 34ch; }
+  .dek { font-family: var(--font-serif); font-weight: 400; font-size: 20px; line-height: 1.4; color: var(--color-atlantic-black); text-align: center; margin: 0 auto 24px; max-width: 34ch; }
 
   /* ── Radio plan cards (Figma "Two Card PSP" radio style) ─── */
-  .fcards { display: flex; flex-direction: column; gap: 8px; margin: 0 auto 22px; max-width: 442px; }
-  .fcard { border: 1px solid #000; border-radius: 2px; background: var(--color-white); padding: 22px 22px 24px; cursor: pointer; transition: box-shadow 150ms ease-out; }
+  .fcards { display: flex; flex-direction: column; gap: 8px; margin: 0 auto 14px; max-width: 442px; }
+  .fcard { border: 1px solid #000; border-radius: 2px; background: var(--color-white); padding: 15px 20px 17px; cursor: pointer; transition: box-shadow 150ms ease-out; }
   .fcard[aria-checked="true"] { box-shadow: inset 0 0 0 1px #000; }
   .fcard-top { display: grid; grid-template-columns: 20px 1fr auto; gap: 14px; align-items: center; }
   .fradio { width: 20px; height: 20px; border-radius: 50%; border: 1px solid #000; position: relative; }
   .fcard[aria-checked="true"] .fradio::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: #000; }
-  .fcard-name { font-family: var(--font-serif); font-size: 26px; line-height: 1.1; color: var(--color-headers-black); }
-  .fcard-price { font-family: var(--font-serif); font-size: 24px; color: var(--color-headers-black); white-space: nowrap; }
-  .fcard-desc { font-family: var(--font-serif); font-size: 20px; line-height: 1.4; color: var(--color-headers-black); margin: 14px 0 0; }
+  .fcard-name { font-family: var(--font-serif); font-size: 23px; line-height: 1.1; color: var(--color-headers-black); }
+  .fcard-price { font-family: var(--font-serif); font-size: 22px; color: var(--color-headers-black); white-space: nowrap; }
+  .fcard-desc { font-family: var(--font-serif); font-size: 17px; line-height: 1.35; color: var(--color-headers-black); margin: 9px 0 0; }
   .fcard-desc em { font-style: italic; }
 
   /* ── Two-column select cards (value-led / cards layout) ──── */
@@ -103,17 +103,13 @@
 
   .fineprint { font-family: var(--font-sans); font-size: 12px; line-height: 1.5; color: var(--color-warm-gray-mid); margin: 22px auto 0; max-width: 400px; text-align: center; }
 
-  /* ── Value teaser (archive hook pulled up to the box) ────── */
-  .value-teaser { font-family: var(--font-serif); font-size: 16px; line-height: 1.5; color: var(--color-atlantic-black); text-align: center; margin: 0 auto 28px; max-width: 40ch; opacity: 0.9; }
-  .value-teaser em { font-style: italic; }
-
   /* ── Best-value tag on the upsell plan ───────────────────── */
   .fcard, .selcard { position: relative; }
   .best-tag { position: absolute; top: -10px; right: 18px; font-family: var(--font-mono); font-weight: 700; font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase; color: #fff; background: var(--color-red); padding: 4px 10px; border-radius: 999px; }
   .fcard.is-best, .selcard.is-best { border-color: var(--color-red); }
 
   /* ── Offer-terms: clear & conspicuous renewal disclosure ─── */
-  .offer-terms { font-family: var(--font-serif); font-size: 17px; line-height: 1.45; color: var(--color-headers-black); text-align: center; margin: 0 auto 18px; max-width: 442px; padding: 14px 18px; background: var(--color-warm-white); border: 1px solid var(--color-warm-gray-2); border-radius: 4px; }
+  .offer-terms { font-family: var(--font-serif); font-size: 15px; line-height: 1.4; color: var(--color-headers-black); text-align: center; margin: 0 auto 14px; max-width: 442px; padding: 11px 16px; background: var(--color-warm-white); border: 1px solid var(--color-warm-gray-2); border-radius: 4px; }
   .offer-terms strong { font-weight: 600; }
   .offer-terms .ot-cancel { white-space: nowrap; font-weight: 600; }
 
@@ -498,16 +494,13 @@ function render() {
        <p class="dek">Your ${durationText()} trial features all the benefits of a regular subscription.</p>`
     : `<h1 class="headline">Journalism that explains America and the world.</h1>`;
 
-  // Pull one seductive benefit up next to the buy box (the 1857 archive).
-  const valueTeaser = `<p class="value-teaser">Every plan unlocks <em>The Atlantic</em>'s complete archive — every issue since 1857.</p>`;
-
   const planBlock = config.layout === "radio" ? radioCardsHTML() : selectCardsHTML();
   // Disclosure shows in every layout; cards carry their own CTA button, radio/checkout add the pay stack.
   const actionBlock = offerTermsHTML() + payHTML();
 
   main.innerHTML =
     (config.badge ? `<div class="center"><span class="badge">${badgeText()}</span></div>` : "") +
-    headline + valueTeaser + planBlock + actionBlock +
+    headline + planBlock + actionBlock +
     `<p class="fineprint">Tax may apply. Trial limited to one per person. For Print &amp; Digital subscriptions mailed outside of the US, add international shipping (calculated at checkout).</p>`;
 
   document.getElementById("sectionsLayer").innerHTML = includedHTML() + faqHTML() + skipHTML();
