@@ -86,7 +86,10 @@
   .fcard[aria-checked="true"] .fradio::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: #000; }
   /* Plan name + price stay Garamond — sanctioned for plan-card headers */
   .fcard-name { font-family: var(--font-serif); font-size: 24px; line-height: 1.1; color: var(--color-headers-black); }
-  .fcard-price { font-family: var(--font-serif); font-size: 23px; color: var(--color-headers-black); white-space: nowrap; }
+  .fcard-price { display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap; }
+  /* Trial price ($1) leads; post-trial renewal is the small secondary line */
+  .price-trial { font-family: var(--font-serif); font-size: 23px; line-height: 1.1; color: var(--color-headers-black); }
+  .price-renew { font-family: var(--font-sans); font-size: 12px; font-weight: 400; line-height: 1.2; color: var(--color-warm-gray-mid); margin-top: 3px; }
   .fcard-desc { font-family: var(--font-sans); font-size: 15px; line-height: 1.5; color: var(--color-atlantic-black); margin: 10px 0 0; }
   .fcard-desc em { font-style: italic; }
 
@@ -95,7 +98,8 @@
   .is-mobile .selcards { grid-template-columns: 1fr; }
   .selcard { border: 1px solid #000; border-radius: 2px; padding: 26px 22px; display: flex; flex-direction: column; gap: 12px; background: var(--color-white); }
   .selcard .pname { font-family: var(--font-serif); font-size: 26px; line-height: 1.1; color: var(--color-headers-black); }
-  .selcard .pprice { font-family: var(--font-serif); font-size: 24px; color: var(--color-headers-black); }
+  .selcard .pprice { display: flex; flex-direction: column; align-items: flex-start; }
+  .selcard .pprice .price-trial { font-size: 24px; }
   .selcard .pdesc { font-family: var(--font-sans); font-size: 15px; line-height: 1.5; color: var(--color-atlantic-black); flex: 1; }
   .selcard .pdesc em { font-style: italic; }
 
@@ -408,6 +412,9 @@ function badgeText() { const dur = config.length === "week" ? "THE FIRST WEEK" :
 function planById(id) { return PLANS.find(p => p.id === id); }
 /* CTA sells the action, not the payment method */
 function ctaText() { return config.price === "free" ? "Start your free trial" : "Start your $1 trial"; }
+/* Cards lead with the trial cost; keep the post-trial renewal as a small secondary line */
+function trialPriceLabel() { return config.price === "free" ? "Free" : "$1"; }
+function cardPriceHTML(p) { return `<span class="price-trial">${trialPriceLabel()}</span><span class="price-renew">then ${p.price}</span>`; }
 /* Clear-and-conspicuous renewal disclosure, tied to the SELECTED plan */
 function offerTermsHTML() {
   const renew = planById(selectedPlan).price;        // e.g. $79.99/year
@@ -429,7 +436,7 @@ function radioCardsHTML() {
       <div class="fcard-top">
         <span class="fradio"></span>
         <span class="fcard-name">${p.name}</span>
-        <span class="fcard-price">${p.price}</span>
+        <span class="fcard-price">${cardPriceHTML(p)}</span>
       </div>
       <p class="fcard-desc">${p.desc}</p>
     </div>`).join("") + `</div>`;
@@ -439,7 +446,7 @@ function selectCardsHTML() {
     <div class="selcard${p.best ? " is-best" : ""}" aria-checked="${selectedPlan === p.id}" data-plan="${p.id}">
       ${p.best ? `<span class="best-tag">Best value</span>` : ""}
       <div class="pname">${p.name}</div>
-      <div class="pprice">${p.price}</div>
+      <div class="pprice">${cardPriceHTML(p)}</div>
       <div class="pdesc">${p.desc}</div>
       <button class="btn ${selectedPlan === p.id ? "btn--cc" : "btn--ccout"}" data-plan="${p.id}">${selectedPlan === p.id ? ctaText() : "Select"}</button>
     </div>`).join("") + `</div>`;
