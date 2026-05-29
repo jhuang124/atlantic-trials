@@ -414,7 +414,7 @@ function planById(id) { return PLANS.find(p => p.id === id); }
 function ctaText() { return config.price === "free" ? "Start your free trial" : "Start your $1 trial"; }
 /* Cards lead with the trial cost; keep the post-trial renewal as a small secondary line */
 function trialPriceLabel() { return config.price === "free" ? "Free" : "$1"; }
-function cardPriceHTML(p) { return `<span class="price-trial">${trialPriceLabel()}</span><span class="price-renew">then ${p.price}</span>`; }
+function cardPriceHTML(p) { return `<span class="price-trial">${trialPriceLabel()}</span>`; }
 /* Clear-and-conspicuous renewal disclosure, tied to the SELECTED plan */
 function offerTermsHTML() {
   const renew = planById(selectedPlan).price;        // e.g. $79.99/year
