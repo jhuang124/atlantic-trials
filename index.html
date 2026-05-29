@@ -132,6 +132,7 @@
   .offer-terms { font-family: var(--font-sans); font-size: 15px; line-height: 1.5; color: var(--color-atlantic-black); text-align: center; margin: 0 auto 12px; max-width: 442px; padding: 12px 16px; background: var(--color-warm-white); border: 1px solid var(--color-warm-gray-2); border-radius: 4px; }
   .offer-terms strong { font-weight: 600; color: var(--color-headers-black); }
   .offer-terms .ot-cancel { white-space: nowrap; font-weight: 600; }
+  .offer-terms .ot-reminder { display: block; margin-top: 6px; font-size: 13px; color: var(--color-warm-gray-mid); }
 
   /* ── Express-pay divider ─────────────────────────────────── */
   .pay-or { display: flex; align-items: center; gap: 12px; margin: 4px 0; color: var(--color-warm-gray-mid); }
@@ -420,7 +421,7 @@ function offerTermsHTML() {
   const renew = planById(selectedPlan).price;        // e.g. $79.99/year
   const span = config.length === "week" ? "7 days" : "30 days";
   const today = config.price === "free" ? "free" : "$1";
-  return `<p class="offer-terms" id="offerTerms">You pay <strong>${today} today</strong> for your first ${span}, then <strong>${renew}</strong> when your trial ends. <span class="ot-cancel">Cancel anytime.</span></p>`;
+  return `<p class="offer-terms" id="offerTerms">You pay <strong>${today} today</strong> for your first ${span}, then <strong>${renew}</strong> when your trial ends. <span class="ot-cancel">Cancel anytime.</span><span class="ot-reminder">We'll email you before your trial ends.</span></p>`;
 }
 
 /* ── renderers ────────────────────────────────────────────── */
