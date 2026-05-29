@@ -24,10 +24,16 @@
   .device {
     width: 100%; max-width: 940px; background: var(--color-white);
     border: 1px solid var(--color-warm-gray-2); border-radius: 6px;
-    overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.04);
     transition: max-width 220ms ease-out;
   }
   .device.is-mobile { max-width: 400px; }
+
+  /* Always-visible 2px System-blue focus ring — accounts is keyboard-heavy (non-negotiable) */
+  .device a:focus-visible, .device button:focus-visible,
+  .device [tabindex]:focus-visible, .device [role="radio"]:focus-visible {
+    outline: var(--focus-ring); outline-offset: var(--focus-ring-offset); border-radius: 2px;
+  }
 
   /* ── Atlantic nav ────────────────────────────────────────── */
   .a-nav {
@@ -51,10 +57,10 @@
   #heroLayer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
   .is-mobile #heroLayer { display: none; }
   .hero-img { position: absolute; }
-  .hero-left { left: -118px; top: 150px; width: 344px; transform: rotate(-19deg); box-shadow: 4px 10px 28px rgba(0,0,0,0.22); border-radius: 1px; }
+  .hero-left { left: -118px; top: 150px; width: 344px; transform: rotate(-19deg); border-radius: 1px; }
   .hero-right { right: -104px; top: 150px; width: 424px; transform: rotate(22deg); }
 
-  .badge { display: inline-block; font-family: var(--font-mono); font-weight: 500; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-white); background: #000; padding: 6px 14px; border-radius: 999px; margin-bottom: 22px; }
+  .badge { display: inline-block; font-family: var(--font-mono); font-weight: 500; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-white); background: #000; padding: 6px 14px; border-radius: 2px; margin-bottom: 22px; }
   .center { text-align: center; }
 
   h1.headline {
@@ -65,7 +71,8 @@
   h1.headline em { font-style: italic; }
   .is-mobile h1.headline { font-size: 42px; }
 
-  .dek { font-family: var(--font-serif); font-weight: 400; font-size: 21px; line-height: 1.45; color: var(--color-atlantic-black); text-align: center; margin: 0 auto 30px; max-width: 34ch; }
+  /* Dek + body run on Graphik (the accounts UI face); Garamond is reserved for headlines/plan headers */
+  .dek { font-family: var(--font-sans); font-weight: 400; font-size: 18px; line-height: 1.5; color: var(--color-atlantic-black); text-align: center; margin: 0 auto 30px; max-width: 42ch; }
 
   /* ── Radio plan cards (Figma "Two Card PSP" radio style) ─── */
   .fcards { display: flex; flex-direction: column; gap: 12px; margin: 0 auto 18px; max-width: 442px; }
@@ -74,9 +81,10 @@
   .fcard-top { display: grid; grid-template-columns: 20px 1fr auto; gap: 14px; align-items: center; }
   .fradio { width: 20px; height: 20px; border-radius: 50%; border: 1px solid #000; position: relative; }
   .fcard[aria-checked="true"] .fradio::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: #000; }
+  /* Plan name + price stay Garamond — sanctioned for plan-card headers */
   .fcard-name { font-family: var(--font-serif); font-size: 24px; line-height: 1.1; color: var(--color-headers-black); }
   .fcard-price { font-family: var(--font-serif); font-size: 23px; color: var(--color-headers-black); white-space: nowrap; }
-  .fcard-desc { font-family: var(--font-serif); font-size: 18px; line-height: 1.4; color: var(--color-headers-black); margin: 11px 0 0; }
+  .fcard-desc { font-family: var(--font-sans); font-size: 15px; line-height: 1.5; color: var(--color-atlantic-black); margin: 10px 0 0; }
   .fcard-desc em { font-style: italic; }
 
   /* ── Two-column select cards (value-led / cards layout) ──── */
@@ -85,32 +93,36 @@
   .selcard { border: 1px solid #000; border-radius: 2px; padding: 26px 22px; display: flex; flex-direction: column; gap: 12px; background: var(--color-white); }
   .selcard .pname { font-family: var(--font-serif); font-size: 26px; line-height: 1.1; color: var(--color-headers-black); }
   .selcard .pprice { font-family: var(--font-serif); font-size: 24px; color: var(--color-headers-black); }
-  .selcard .pdesc { font-family: var(--font-serif); font-size: 20px; line-height: 1.4; color: var(--color-headers-black); flex: 1; }
+  .selcard .pdesc { font-family: var(--font-sans); font-size: 15px; line-height: 1.5; color: var(--color-atlantic-black); flex: 1; }
   .selcard .pdesc em { font-style: italic; }
 
   /* ── Buttons ─────────────────────────────────────────────── */
-  .btn { display: flex; align-items: center; justify-content: center; width: 100%; height: 48px; padding: 0 24px; border-radius: 4px; border: 1px solid transparent; font-family: var(--font-mono); cursor: pointer; transition: var(--transition-color); }
-  .btn--cc { background: var(--color-red); color: #fff; font-weight: 700; font-size: 18px; line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; }
-  .btn--cc:hover { background: var(--color-red-dark); }
+  .btn { display: flex; align-items: center; justify-content: center; width: 100%; height: 44px; padding: 0 24px; border-radius: 4px; border: 1px solid transparent; font-family: var(--font-mono); font-weight: 500; cursor: pointer; transition: background 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out; }
+  /* Primary = System blue (accounts rule: blue carries action, never red). Outlined at rest, fills on hover. */
+  .btn--cc { background: var(--color-system-blue-bg); color: var(--color-system-blue); border-color: var(--color-system-blue); font-size: 16px; line-height: 1.1; }
+  .btn--cc:hover { background: var(--color-system-blue-hover); border-color: var(--color-system-blue-hover); color: #fff; }
   .btn--black { background: #000; color: #fff; height: 44px; font-weight: 500; font-size: 15px; }
-  .btn--black:hover { background: var(--color-warm-gray-dark); }
-  .btn--ccout { background: var(--color-red-bg); color: var(--color-red); border-color: var(--color-red); font-weight: 700; font-size: 18px; text-transform: uppercase; letter-spacing: 0.02em; }
-  .btn--ccout:hover { background: var(--color-red-dark); border-color: var(--color-red-dark); color: #fff; }
+  .btn--black:hover { background: var(--color-btn-solid-black-bg-hover); }
+  /* Non-selected plan button = low-emphasis warm gray (accounts secondary) */
+  .btn--ccout { background: var(--color-btn-warm-gray-bg); color: var(--color-btn-warm-gray-text); border-color: #000; font-size: 16px; }
+  .btn--ccout:hover { background: var(--color-btn-warm-gray-bg-hover); border-color: var(--color-btn-warm-gray-bg-hover); color: #fff; }
   .pay-stack { display: flex; flex-direction: column; gap: 8px; max-width: 442px; margin: 0 auto; }
+  /* Express options are subordinate to the primary: fixed-width black PaymentButtons, centered */
+  .pay-stack .btn--black { max-width: 264px; margin: 0 auto; }
   .paylogo { font-family: var(--font-sans); font-weight: 700; font-style: italic; font-size: 17px; }
   .pay-logo { width: 57px; height: 19px; display: block; }
   .pay-logo--apple { width: 54px; height: 22px; }
 
   .fineprint { font-family: var(--font-sans); font-size: 12px; line-height: 1.5; color: var(--color-warm-gray-mid); margin: 22px auto 0; max-width: 400px; text-align: center; }
 
-  /* ── Best-value tag on the upsell plan ───────────────────── */
+  /* ── Best-value tag on the upsell plan (System blue ties it to the recommended action; red is destructive-only) ── */
   .fcard, .selcard { position: relative; }
-  .best-tag { position: absolute; top: -10px; right: 18px; font-family: var(--font-mono); font-weight: 700; font-size: 10px; letter-spacing: 0.09em; text-transform: uppercase; color: #fff; background: var(--color-red); padding: 4px 10px; border-radius: 999px; }
-  .fcard.is-best, .selcard.is-best { border-color: var(--color-red); }
+  .best-tag { position: absolute; top: -10px; right: 18px; font-family: var(--font-mono); font-weight: 500; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: var(--color-system-blue); padding: 4px 10px; border-radius: 2px; }
+  .fcard.is-best, .selcard.is-best { border-color: var(--color-system-blue); }
 
-  /* ── Offer-terms: clear & conspicuous renewal disclosure ─── */
-  .offer-terms { font-family: var(--font-serif); font-size: 16px; line-height: 1.45; color: var(--color-headers-black); text-align: center; margin: 0 auto 16px; max-width: 442px; padding: 12px 16px; background: var(--color-warm-white); border: 1px solid var(--color-warm-gray-2); border-radius: 4px; }
-  .offer-terms strong { font-weight: 600; }
+  /* ── Offer-terms: clear & conspicuous renewal disclosure (Graphik — transactional) ─── */
+  .offer-terms { font-family: var(--font-sans); font-size: 15px; line-height: 1.5; color: var(--color-atlantic-black); text-align: center; margin: 0 auto 16px; max-width: 442px; padding: 12px 16px; background: var(--color-warm-white); border: 1px solid var(--color-warm-gray-2); border-radius: 4px; }
+  .offer-terms strong { font-weight: 600; color: var(--color-headers-black); }
   .offer-terms .ot-cancel { white-space: nowrap; font-weight: 600; }
 
   /* ── Express-pay divider ─────────────────────────────────── */
@@ -122,18 +134,18 @@
   .skip-quiet { background: var(--color-warm-white); border-top: 1px solid var(--color-warm-gray-2); padding: 28px 32px; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; text-align: center; }
   .skip-quiet-text { font-family: var(--font-sans); font-size: 14px; color: var(--color-warm-gray-mid); }
   .skip-link { background: none; border: none; cursor: pointer; padding: 0; font-family: var(--font-sans); font-size: 14px; font-weight: 600; color: var(--color-headers-black); text-decoration: underline; text-underline-offset: 3px; }
-  .skip-link:hover { color: var(--color-red); }
+  .skip-link:hover { color: var(--color-system-blue); }
 
   /* ── What's included ─────────────────────────────────────── */
   .section { background: var(--color-white); border-top: 1px solid var(--color-warm-gray-2); margin-top: 56px; padding: 56px 32px 8px; }
   .is-mobile .section { padding: 44px 22px 8px; }
   .section-h { font-family: var(--font-display); font-weight: 400; font-size: 45px; line-height: 1.1; letter-spacing: 0.01em; text-transform: uppercase; color: var(--color-headers-black); text-align: center; margin: 0 0 20px; }
   .is-mobile .section-h { font-size: 32px; }
-  .section-sub { font-family: var(--font-serif); font-size: 24px; line-height: 1.4; color: var(--color-headers-black); text-align: center; margin: 0 auto 32px; max-width: 40ch; }
+  .section-sub { font-family: var(--font-sans); font-size: 18px; line-height: 1.5; color: var(--color-atlantic-black); text-align: center; margin: 0 auto 32px; max-width: 50ch; }
   .divider-rule { width: 130px; height: 1px; background: #000; margin: 0 auto 32px; }
 
-  .inc-toggle { display: flex; max-width: 420px; margin: 0 auto 40px; background: var(--color-warm-gray-2); border: 1px solid #000; border-radius: 8px; padding: 4px; gap: 4px; }
-  .inc-tab { flex: 1; text-align: center; padding: 13px 8px; font-family: var(--font-mono); font-weight: 500; font-size: 16px; letter-spacing: 0.04em; text-transform: uppercase; background: transparent; color: var(--color-headers-black); cursor: pointer; border: none; border-radius: 4px; }
+  .inc-toggle { display: flex; max-width: 420px; margin: 0 auto 40px; background: var(--color-warm-gray-2); border: 1px solid #000; border-radius: 4px; padding: 4px; gap: 4px; }
+  .inc-tab { flex: 1; text-align: center; padding: 13px 8px; font-family: var(--font-mono); font-weight: 500; font-size: 16px; letter-spacing: 0.04em; text-transform: uppercase; background: transparent; color: var(--color-headers-black); cursor: pointer; border: none; border-radius: 2px; transition: background 150ms ease-out; }
   .inc-tab[aria-selected="true"] { background: var(--color-warm-white); }
 
   .inc-rows { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px; padding-bottom: 8px; }
@@ -141,35 +153,26 @@
   .is-mobile .inc-row { grid-template-columns: 1fr; gap: 18px; }
   .inc-row h4 { font-family: var(--font-serif); font-size: 32px; line-height: 1.15; color: var(--color-headers-black); margin: 0 0 8px; }
   .inc-row h4 em { font-style: italic; }
-  .inc-row p { font-family: var(--font-serif); font-size: 20px; line-height: 1.5; color: var(--color-headers-black); margin: 0; }
+  .inc-row p { font-family: var(--font-sans); font-size: 16px; line-height: 1.6; color: var(--color-atlantic-black); margin: 0; }
   .inc-row p em { font-style: italic; }
   .inc-art { height: 192px; display: flex; align-items: center; justify-content: center; }
   .inc-art img { max-height: 192px; max-width: 100%; object-fit: contain; }
   .inc-covers { position: relative; height: 192px; width: 288px; }
-  .inc-covers img { position: absolute; top: 50%; transform: translateY(-50%); box-shadow: -4px 4px 6px rgba(0,0,0,0.25); height: 130px; }
+  .inc-covers img { position: absolute; top: 50%; transform: translateY(-50%); border: 1px solid rgba(0,0,0,0.12); height: 130px; }
   .inc-covers img:nth-child(1) { left: 56px; height: 118px; z-index: 1; }
   .inc-covers img:nth-child(2) { left: 92px; height: 138px; z-index: 2; }
   .inc-covers img:nth-child(3) { left: 128px; height: 158px; z-index: 3; }
-
-  /* ── Skip the Trial banner ───────────────────────────────── */
-  .skip { background: var(--color-page-bg); padding: 84px 64px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
-  .is-mobile .skip { padding: 56px 24px; }
-  .skip-rubric { font-family: var(--font-sans); font-weight: 600; font-size: 16px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-headers-black); margin: 0; }
-  .skip-quote { font-family: var(--font-serif); font-size: 32px; line-height: 1.25; color: var(--color-headers-black); margin: 0; max-width: 20ch; }
-  .is-mobile .skip-quote { font-size: 24px; }
-  .skip-btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 40px; background: var(--color-atlantic-black); color: #fff; font-family: var(--font-mono); font-weight: 500; font-size: 16px; border: none; border-radius: 4px; cursor: pointer; }
-  .skip-btn:hover { background: var(--color-warm-gray-dark); }
 
   /* ── FAQ ─────────────────────────────────────────────────── */
   .faqsec { background: var(--color-white); padding: 64px 32px; }
   .is-mobile .faqsec { padding: 48px 22px; }
   .faq { max-width: 640px; margin: 0 auto; }
   .faq-row { border-bottom: 1px solid var(--color-card-outline); }
-  .faq-q { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; padding: 24px 2px; background: none; border: none; cursor: pointer; text-align: left; font-family: var(--font-serif); font-size: 22px; line-height: 1.4; color: #000; }
-  .faq-q .chev { transition: transform 150ms ease-out; color: var(--color-warm-gray-mid); flex: none; }
+  .faq-q { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; padding: 22px 2px; background: none; border: none; cursor: pointer; text-align: left; font-family: var(--font-sans); font-weight: 500; font-size: 18px; line-height: 1.4; color: var(--color-headers-black); }
+  .faq-q .chev { transition: transform 200ms ease-out; color: var(--color-warm-gray-mid); flex: none; }
   .faq-row.open .chev { transform: rotate(180deg); }
-  .faq-a { font-family: var(--font-sans); font-size: 15px; line-height: 1.55; color: var(--color-warm-gray-mid); padding: 0 2px 22px; display: none; }
-  .faq-row.open .faq-a { display: block; }
+  .faq-a { font-family: var(--font-sans); font-size: 15px; line-height: 1.55; color: var(--color-warm-gray-mid); padding: 0 2px; max-height: 0; opacity: 0; overflow: hidden; transition: max-height 240ms ease-out, opacity 180ms ease-out, padding 240ms ease-out; }
+  .faq-row.open .faq-a { max-height: 360px; opacity: 1; padding: 0 2px 22px; }
 
   /* ── Footer ──────────────────────────────────────────────── */
   .a-foot { position: relative; border-top: 1px solid var(--color-warm-gray-2); background: var(--color-warm-white); padding: 48px 48px 92px; display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap; }
@@ -182,8 +185,9 @@
   .a-foot .brand .glyph { color: var(--color-headers-black); }
   .a-foot .brand .glyph svg { height: 52px; }
   .a-foot .brand .wm { width: 129px; height: 20px; display: block; }
+  /* HelpButton is a sanctioned 48px pill in the accounts system */
   .help-pill { position: absolute; right: 24px; bottom: 24px; display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 18px; background: #000; color: #fff; border: none; border-radius: 999px; font-family: var(--font-sans); font-weight: 700; font-size: 14px; cursor: pointer; }
-  .help-pill:hover { background: var(--color-warm-gray-dark); }
+  .help-pill:hover { background: var(--color-btn-solid-black-bg-hover); }
 
   /* ════ CONTROL PANEL ═════════════════════════════════════ */
   .panel { background: #16140f; color: #e9e7e2; font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; padding: 22px 20px 40px; overflow-y: auto; max-height: 100vh; border-left: 1px solid #000; }
@@ -245,6 +249,11 @@
     .panel { max-height: none; border-left: none; border-top: 1px solid #000; }
     .stage { max-height: none; }
   }
+
+  /* Respect reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    * { transition-duration: 0.01ms !important; }
+  }
 </style>
 </head>
 <body>
@@ -254,7 +263,7 @@
     <nav class="a-nav">
       <a href="#">Home</a>
       <img class="wordmark" src="assets/figma/wordmark.svg" alt="The Atlantic">
-      <a class="nav-r" href="#">Sign out</a>
+      <a class="nav-r" href="#">Sign in</a>
     </nav>
     <div class="trial">
       <div id="heroLayer"></div>
@@ -324,7 +333,7 @@
     <div class="cell" id="cellName"></div>
     <div class="cleanliness" id="cleanliness"></div>
   </div>
-  <p class="note"><b>CTA is Atlantic Red</b> to match the Figma — note this breaks the accounts design-system rule (System blue carries action). Flag for design before ship.</p>
+  <p class="note"><b>On accounts design system:</b> primary CTA is now System blue (#166999), body/disclosure set in Graphik, borderless cards, 2px System-blue focus ring, no large radii. Red is reserved for brand mark + destructive.</p>
 </aside>
 
 <div class="float-ctl">
@@ -400,7 +409,7 @@ function offerTermsHTML() {
   const renew = planById(selectedPlan).price;        // e.g. $79.99/year
   const span = config.length === "week" ? "7 days" : "30 days";
   const today = config.price === "free" ? "free" : "$1";
-  return `<p class="offer-terms">You pay <strong>${today} today</strong> for your first ${span}, then <strong>${renew}</strong> when your trial ends. <span class="ot-cancel">Cancel anytime.</span></p>`;
+  return `<p class="offer-terms" id="offerTerms">You pay <strong>${today} today</strong> for your first ${span}, then <strong>${renew}</strong> when your trial ends. <span class="ot-cancel">Cancel anytime.</span></p>`;
 }
 
 /* ── renderers ────────────────────────────────────────────── */
@@ -410,8 +419,8 @@ function heroHTML() {
           <img class="hero-img hero-right" src="${IMG.phone}" alt="">`;
 }
 function radioCardsHTML() {
-  return `<div class="fcards">` + PLANS.map(p => `
-    <div class="fcard${p.best ? " is-best" : ""}" role="radio" aria-checked="${selectedPlan === p.id}" tabindex="0" data-plan="${p.id}">
+  return `<div class="fcards" role="radiogroup" aria-label="Choose a plan">` + PLANS.map(p => `
+    <div class="fcard${p.best ? " is-best" : ""}" role="radio" aria-checked="${selectedPlan === p.id}" tabindex="${selectedPlan === p.id ? 0 : -1}" data-plan="${p.id}">
       ${p.best ? `<span class="best-tag">Best value</span>` : ""}
       <div class="fcard-top">
         <span class="fradio"></span>
@@ -435,27 +444,33 @@ function payHTML() {
   if (config.layout === "cards") return "";
   if (config.payment === "inline") {
     return `<div class="pay-stack">
-      <button class="btn btn--cc">${ctaText()}</button>
+      <button class="btn btn--cc" id="ctaBtn">${ctaText()}</button>
       <div class="pay-or"><span>or check out with</span></div>
       <button class="btn btn--black" aria-label="PayPal"><img class="pay-logo" src="assets/figma/paypal-fill.svg" alt="PayPal"></button>
       <button class="btn btn--black" aria-label="Apple Pay"><img class="pay-logo pay-logo--apple" src="assets/figma/apple-pay.svg" alt="Apple Pay"></button>
     </div>`;
   }
-  return `<button class="btn btn--cc">${ctaText()}</button>`;
+  return `<button class="btn btn--cc" id="ctaBtn">${ctaText()}</button>`;
+}
+/* What's-included content split out so plan selection can patch it in place (no full re-render → focus preserved) */
+function incRowsInner() {
+  return FEATURES[selectedPlan].map(f => `
+    <div class="inc-row"><div><h4>${f.h}</h4><p>${f.p}</p></div>${f.art}</div>`).join("");
+}
+function incSubInner() {
+  return `You're viewing the <strong>${planById(selectedPlan).name}</strong> plan. Every plan comes with unlimited access to our daily journalism — here's what else you'll get:`;
 }
 function includedHTML() {
   if (!config.included) return "";
   // Tabs are bound to the selected plan — one source of truth, no drift.
-  const rows = FEATURES[selectedPlan].map(f => `
-    <div class="inc-row"><div><h4>${f.h}</h4><p>${f.p}</p></div>${f.art}</div>`).join("");
   return `<section class="section">
     <h2 class="section-h">What's included?</h2>
-    <p class="section-sub">You're viewing the <strong>${planById(selectedPlan).name}</strong> plan. Every plan comes with unlimited access to our daily journalism — here's what else you'll get:</p>
-    <div class="inc-toggle">
-      <button class="inc-tab" role="tab" aria-selected="${selectedPlan === "digital"}" data-plan="digital">Digital</button>
-      <button class="inc-tab" role="tab" aria-selected="${selectedPlan === "print"}" data-plan="print">Print &amp; Digital</button>
+    <p class="section-sub" id="incSub">${incSubInner()}</p>
+    <div class="inc-toggle" role="tablist" aria-label="Plan benefits">
+      <button class="inc-tab" role="tab" aria-selected="${selectedPlan === "digital"}" aria-controls="incRows" data-plan="digital">Digital</button>
+      <button class="inc-tab" role="tab" aria-selected="${selectedPlan === "print"}" aria-controls="incRows" data-plan="print">Print &amp; Digital</button>
     </div>
-    <div class="inc-rows">${rows}</div>
+    <div class="inc-rows" id="incRows" role="tabpanel">${incRowsInner()}</div>
   </section>`;
 }
 function skipHTML() {
@@ -470,8 +485,8 @@ function faqHTML() {
   if (!config.faq) return "";
   const rows = FAQS.map((f, i) => `
     <div class="faq-row ${openFaq === i ? "open" : ""}">
-      <button class="faq-q" data-faq="${i}">${f.q}<span class="chev">&#9662;</span></button>
-      <div class="faq-a">${f.a}</div>
+      <button class="faq-q" data-faq="${i}" aria-expanded="${openFaq === i}" aria-controls="faq-a-${i}">${f.q}<span class="chev">&#9662;</span></button>
+      <div class="faq-a" id="faq-a-${i}">${f.a}</div>
     </div>`).join("");
   return `<section class="faqsec">
     <h2 class="section-h">How can we help?</h2>
@@ -552,11 +567,44 @@ sections : ${[c.hero&&"hero",c.badge&&"badge",c.included&&"incl",c.skip&&"skip",
   renderExpList();
 }
 
+/* ── in-place state updates (preserve focus, allow CSS transitions) ─── */
+function selectPlan(id) {
+  selectedPlan = id;
+  document.querySelectorAll(".fcard[data-plan], .selcard[data-plan]").forEach(c => {
+    const on = c.getAttribute("data-plan") === id;
+    c.setAttribute("aria-checked", on);
+    if (c.getAttribute("role") === "radio") c.setAttribute("tabindex", on ? 0 : -1);
+    const btn = c.querySelector(".btn");
+    if (btn) { btn.textContent = on ? ctaText() : "Select"; btn.className = "btn " + (on ? "btn--cc" : "btn--ccout"); }
+  });
+  const ot = document.getElementById("offerTerms"); if (ot) ot.outerHTML = offerTermsHTML();
+  const cta = document.getElementById("ctaBtn"); if (cta) cta.textContent = ctaText();
+  const sub = document.getElementById("incSub"); if (sub) sub.innerHTML = incSubInner();
+  const rows = document.getElementById("incRows"); if (rows) rows.innerHTML = incRowsInner();
+  document.querySelectorAll(".inc-tab[data-plan]").forEach(t => t.setAttribute("aria-selected", t.getAttribute("data-plan") === id));
+}
+function toggleFaq(i) {
+  openFaq = openFaq === i ? -1 : i;
+  document.querySelectorAll(".faq-row").forEach((row, idx) => {
+    const on = idx === openFaq;
+    row.classList.toggle("open", on);
+    const q = row.querySelector(".faq-q"); if (q) q.setAttribute("aria-expanded", on);
+  });
+}
+
 /* ── events ───────────────────────────────────────────────── */
 function wireStageEvents() {
-  // Plan cards AND the "What's included" tabs both write to selectedPlan — single source of truth.
-  document.querySelectorAll("[data-plan]").forEach(el => el.addEventListener("click", () => { selectedPlan = el.getAttribute("data-plan"); render(); }));
-  document.querySelectorAll("[data-faq]").forEach(el => el.addEventListener("click", () => { const i = +el.getAttribute("data-faq"); openFaq = openFaq === i ? -1 : i; render(); }));
+  // Plan cards AND the "What's included" tabs both write to selectedPlan — single source of truth, patched in place.
+  document.querySelectorAll("[data-plan]").forEach(el => el.addEventListener("click", () => selectPlan(el.getAttribute("data-plan"))));
+  // Keyboard support for the radio group (arrow roving + Enter/Space).
+  document.querySelectorAll('.fcard[role="radio"]').forEach(el => el.addEventListener("keydown", (e) => {
+    const cards = [...document.querySelectorAll('.fcard[role="radio"]')];
+    const i = cards.indexOf(el);
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectPlan(el.getAttribute("data-plan")); }
+    else if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); const n = cards[(i + 1) % cards.length]; selectPlan(n.getAttribute("data-plan")); n.focus(); }
+    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); const n = cards[(i - 1 + cards.length) % cards.length]; selectPlan(n.getAttribute("data-plan")); n.focus(); }
+  }));
+  document.querySelectorAll("[data-faq]").forEach(el => el.addEventListener("click", () => toggleFaq(+el.getAttribute("data-faq"))));
 }
 document.querySelectorAll(".seg").forEach(seg => {
   const key = seg.getAttribute("data-key");
