@@ -89,7 +89,7 @@
   .fcard-price { display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap; }
   /* Trial price ($1) leads; post-trial renewal is the small secondary line */
   .price-trial { font-family: var(--font-serif); font-size: 23px; line-height: 1.1; color: var(--color-headers-black); }
-  .price-renew { font-family: var(--font-sans); font-size: 12px; font-weight: 400; line-height: 1.2; color: var(--color-warm-gray-mid); margin-top: 3px; }
+  .price-renew { font-family: var(--font-sans); font-size: 11px; font-weight: 400; line-height: 1.2; color: var(--color-warm-gray-mid); margin-top: 2px; letter-spacing: 0.01em; }
   .fcard-desc { font-family: var(--font-sans); font-size: 15px; line-height: 1.5; color: var(--color-atlantic-black); margin: 10px 0 0; }
   .fcard-desc em { font-style: italic; }
 
@@ -414,7 +414,7 @@ function planById(id) { return PLANS.find(p => p.id === id); }
 function ctaText() { return config.price === "free" ? "Start your free trial" : "Start your $1 trial"; }
 /* Cards lead with the trial cost; keep the post-trial renewal as a small secondary line */
 function trialPriceLabel() { return config.price === "free" ? "Free" : "$1"; }
-function cardPriceHTML(p) { return `<span class="price-trial">${trialPriceLabel()}</span>`; }
+function cardPriceHTML(p) { return `<span class="price-trial">${trialPriceLabel()}</span><span class="price-renew">${p.price} after</span>`; }
 /* Clear-and-conspicuous renewal disclosure, tied to the SELECTED plan */
 function offerTermsHTML() {
   const renew = planById(selectedPlan).price;        // e.g. $79.99/year
@@ -518,7 +518,7 @@ function render() {
 
   const headline = config.headline === "offer"
     ? `<h1 class="headline">Try one ${lengthWord()} of <em>The Atlantic</em> for ${priceWord()}.</h1>
-       <p class="dek">Your ${durationText()} trial features all the benefits of a regular subscription.</p>`
+       <p class="dek">Your trial is the full Atlantic — unlimited access to the journalism that explains America and the world.</p>`
     : `<h1 class="headline">Journalism that explains America and the world.</h1>`;
 
   const planBlock = config.layout === "radio" ? radioCardsHTML() : selectCardsHTML();
