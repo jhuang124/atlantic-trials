@@ -454,7 +454,8 @@ function payHTML() {
       <button class="btn btn--black" aria-label="Apple Pay"><img class="pay-logo pay-logo--apple" src="assets/figma/apple-pay.svg" alt="Apple Pay"></button>
     </div>`;
   }
-  return `<button class="btn btn--cc" id="ctaBtn">${ctaText()}</button>`;
+  // Routed-checkout path: single CTA, wrapped so it matches the 442px buy-box column (not full content width)
+  return `<div class="pay-stack"><button class="btn btn--cc" id="ctaBtn">${ctaText()}</button></div>`;
 }
 /* What's-included content split out so plan selection can patch it in place (no full re-render → focus preserved) */
 function incRowsInner() {
